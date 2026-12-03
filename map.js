@@ -10,7 +10,7 @@
   var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
   var seg = function (p, a, b) { return Math.min(1, Math.max(0, (p - a) / (b - a))); };
   var Z = ['interpolate', ['linear'], ['zoom']];
-  var SN = ['all', ['==', ['get', 'admin_level'], 2], ['any', ['==', ['get', 'adm0_l'], 'Senegal'], ['==', ['get', 'adm0_r'], 'Senegal']]];
+  var SN = ['all', ['==', ['get', 'admin_level'], 2], ['!=', ['get', 'maritime'], 1]];
 
   // Emprise du building Reflex (~20 m × 16 m) autour du point exact
   function beam() {
@@ -34,9 +34,9 @@
         { id: 'ocean', type: 'fill', source: 'omt', 'source-layer': 'water', paint: { 'fill-color': '#03141A' } },
         // le Sénégal s'allume : contour jaune avec halo
         { id: 'sn-glow', type: 'line', source: 'omt', 'source-layer': 'boundary', filter: SN,
-          paint: { 'line-color': '#FFB900', 'line-width': Z.concat([2, 6, 7, 14]), 'line-blur': Z.concat([2, 6, 7, 12]), 'line-opacity': Z.concat([3, 0.55, 9, 0.35, 11, 0]) } },
+          paint: { 'line-color': '#FFB900', 'line-width': Z.concat([2, 6, 7, 14]), 'line-blur': Z.concat([2, 6, 7, 12]), 'line-opacity': Z.concat([3.8, 0, 5, 0.6, 9, 0.35, 11, 0]) } },
         { id: 'sn-line', type: 'line', source: 'omt', 'source-layer': 'boundary', filter: SN,
-          paint: { 'line-color': '#FFD25A', 'line-width': Z.concat([2, 1.2, 7, 2.4]), 'line-opacity': Z.concat([9, 1, 11, 0]) } },
+          paint: { 'line-color': '#FFD25A', 'line-width': Z.concat([2, 1.2, 7, 2.4]), 'line-opacity': Z.concat([3.8, 0, 5, 1, 9, 1, 11, 0]) } },
         // Dakar en lignes de lumière
         { id: 'roads', type: 'line', source: 'omt', 'source-layer': 'transportation', minzoom: 10,
           layout: { 'line-cap': 'round', 'line-join': 'round' },
