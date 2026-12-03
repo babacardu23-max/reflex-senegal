@@ -106,10 +106,13 @@
       var orbit = end ? (now - start - DUR) / 1000 * 4 : 0;
       if (!free && (p !== last || end || start === null)) {
         last = p;
-        var a = ease(seg(p, 0, 0.27)), b = ease(seg(p, 0.27, 0.53)), c = ease(seg(p, 0.53, 0.76)), d = ease(seg(p, 0.76, 1));
-        var zoom = lerp(1.25, 1.7, a) + lerp(0, 4.5, b) + lerp(0, 6.0, c) + lerp(0, 5.2, d);
+        // un seul mouvement continu, sans arrêt entre les étapes
+        var q = 0.5 - Math.cos(Math.PI * p) / 2;
+        var a = seg(q, 0, 0.32), b = seg(q, 0.25, 0.5), c = seg(q, 0.5, 0.75), d = seg(q, 0.7, 1);
+        var am = a * a * (3 - 2 * a);
+        var zoom = lerp(1.25, 17.4, q);
         var spin = start === null ? (now / 1000) * 3 : 0;
-        map.jumpTo({ center: [lerp(25, REFLEX[0], a) - spin % 360, lerp(12, REFLEX[1], a)], zoom: zoom, bearing: lerp(0, -32, d) - orbit, pitch: lerp(0, 62, d) });
+        map.jumpTo({ center: [lerp(25, REFLEX[0], am) - spin % 360, lerp(12, REFLEX[1], am)], zoom: zoom, bearing: lerp(0, -32, d) - orbit, pitch: lerp(0, 62, d) });
         world.forEach(function (m) { m.style.opacity = String(1 - b); });
         sn.forEach(function (m) { m.style.opacity = String(Math.min(b * 2, 1 - c)); });
         var bo = seg(p, 0.9, 1) * 0.42; if (Math.abs(bo - beamOn) > 0.005 && map.getLayer('reflex-beam')) { beamOn = bo; map.setPaintProperty('reflex-beam', 'fill-extrusion-opacity', bo); }
