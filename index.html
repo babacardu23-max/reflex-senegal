@@ -73,6 +73,35 @@ input,select,textarea{font:inherit}
 .tm-row:hover .tm.on:not(:hover) .tm-v{opacity:1}
 @media (max-width:760px){.tm-row{flex-direction:column;height:auto}.tm{height:74px;flex:none!important}.tm.on,.tm:hover{height:300px}.tm-v{writing-mode:horizontal-tb;transform:none;left:70px;bottom:auto;top:26px}}
 
+
+/* ===== Lever du jour aux Mamelles (dans le R) ===== */
+.mm{animation:mmCam linear both;animation-timeline:--zoom;animation-range:contain 0% contain 100%}
+.mm-dawn{animation:mmDawn linear both;animation-timeline:--zoom;animation-range:contain 28% contain 78%}
+.mm-stars{animation:mmStars linear both;animation-timeline:--zoom;animation-range:contain 20% contain 55%}
+.mm-sun{animation:mmSun linear both;animation-timeline:--zoom;animation-range:contain 22% contain 82%}
+.mm-rays{animation:mmRays linear both;animation-timeline:--zoom;animation-range:contain 50% contain 85%}
+.mm-spin{animation:mmSpin 40s linear infinite}
+.mm-far{animation:mmFar linear both;animation-timeline:--zoom;animation-range:contain 20% contain 100%}
+.mm-near{animation:mmNear linear both;animation-timeline:--zoom;animation-range:contain 20% contain 100%}
+.mm-sea{animation:mmSeaC linear both;animation-timeline:--zoom;animation-range:contain 30% contain 80%}
+.mm-shine{animation:mmShine linear both;animation-timeline:--zoom;animation-range:contain 45% contain 85%}
+.mm-shine path{animation:mmWave 3.2s ease-in-out infinite alternate}
+.mm-shine path:nth-child(2n){animation-delay:-1.6s}
+.mm-beam{animation:mmBeam 4s ease-in-out infinite alternate}
+.mm-birds{animation:mmBirds 14s linear infinite}
+@keyframes mmCam{from{transform:scale(1.25) translateY(4%)}to{transform:scale(1) translateY(0)}}
+@keyframes mmDawn{from{opacity:0}to{opacity:1}}
+@keyframes mmStars{from{opacity:1}to{opacity:0}}
+@keyframes mmSun{from{transform:translateY(300px) scale(.85)}to{transform:translateY(-120px) scale(1.1)}}
+@keyframes mmRays{from{opacity:0}to{opacity:1}}
+@keyframes mmSpin{to{transform:rotate(360deg)}}
+@keyframes mmFar{from{transform:translateY(40px);filter:brightness(.6)}to{transform:translateY(-20px);filter:brightness(1.25)}}
+@keyframes mmNear{from{transform:translateY(120px)}to{transform:translateY(0)}}
+@keyframes mmSeaC{from{filter:brightness(.55)}to{filter:brightness(1.1)}}
+@keyframes mmShine{from{opacity:0}to{opacity:1}}
+@keyframes mmWave{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+@keyframes mmBeam{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+@keyframes mmBirds{from{transform:translate(-120px,420px)}to{transform:translate(1720px,300px)}}
 /* ===== Les LEUKS : entrée spectaculaire ===== */
 .lk-ghost{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font:800 clamp(160px,30vw,460px)/.8 Poppins,sans-serif;letter-spacing:-.07em;color:transparent;-webkit-text-stroke:2px rgba(17,19,20,.07);white-space:nowrap;pointer-events:none;animation:lkGhost linear both;animation-timeline:--lk;animation-range:cover 0% cover 100%}
 html.rx-dark .lk-ghost{-webkit-text-stroke-color:rgba(255,255,255,.06)}
@@ -261,22 +290,56 @@ html.rx-dark .rxsw-sky i:nth-child(2n){animation-delay:.8s}
   </div>
 </section>
 
-<!-- ================= IMMERSIF 1 — LE R S'OUVRE SUR DAKAR EN VIDÉO DRONE ================= -->
+<!-- ================= IMMERSIF 1 — LE R S'OUVRE SUR LE LEVER DU JOUR AUX MAMELLES ================= -->
 <section aria-label="De Dakar au monde" style="position: relative; height: 2600px; background: #EDEDEB; view-timeline: --zoom block">
   <div class="pin">
     <p style="position: absolute; left: 0; right: 0; top: 15%; margin: 0; text-align: center; font-size: 14px; color: #8A8D8D; animation: st linear both; animation-timeline: --zoom; animation-range: contain 0% contain 26%">Faites défiler — ouvrez Dakar</p>
     <div aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%; border: 1.5px solid rgba(6,111,132,.35); box-shadow: 0 0 60px rgba(6,111,132,.25); animation: halo ease-out both; animation-timeline: --zoom; animation-range: contain 0% contain 30%"></div>
     <div class="rmask" style="position: absolute; left: -60%; top: -60%; width: 220%; height: 220%; animation: rspinR cubic-bezier(.65,0,.3,1) both; animation-timeline: --zoom; animation-range: contain 2% contain 42%">
       <div style="position: absolute; left: 27.2727%; top: 27.2727%; width: 45.4545%; height: 45.4545%; overflow: hidden; background: #0B0C0C; animation: rcounter cubic-bezier(.65,0,.3,1) both; animation-timeline: --zoom; animation-range: contain 2% contain 42%">
-        <video src="/assets/dakar-348074.mp4" poster="/assets/dakar-348074_poster.webp" autoplay="" muted="" loop="" playsinline="" preload="auto" onCanPlay="{{playMuted}}" aria-label="Vue drone de l'autoroute et du TER à Colobane, Dakar" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: vidA linear both; animation-timeline: --zoom; animation-range: contain 0% contain 100%"></video>
-        <video src="/assets/dakar-348075.mp4" poster="/assets/dakar-348075_poster.webp" autoplay="" muted="" loop="" playsinline="" preload="auto" onCanPlay="{{playMuted}}" aria-label="Vue drone de la mosquée Massalikoul Djinane, Dakar" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: vidB linear both; animation-timeline: --zoom; animation-range: contain 0% contain 100%"></video>
+        <svg class="mm" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Lever de soleil sur les Mamelles, Dakar" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+          <defs>
+            <linearGradient id="mmNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02070A"/><stop offset=".55" stop-color="#062A33"/><stop offset="1" stop-color="#0A4552"/></linearGradient>
+            <linearGradient id="mmDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#066F84"/><stop offset=".45" stop-color="#2BB3CF"/><stop offset=".72" stop-color="#F7C948"/><stop offset=".86" stop-color="#F29A38"/><stop offset="1" stop-color="#E8763A"/></linearGradient>
+            <radialGradient id="mmSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF6D6"/><stop offset=".45" stop-color="#FFD25A"/><stop offset="1" stop-color="#FFB900"/></radialGradient>
+            <radialGradient id="mmGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD25A" stop-opacity=".85"/><stop offset=".4" stop-color="#FFB900" stop-opacity=".35"/><stop offset="1" stop-color="#FFB900" stop-opacity="0"/></radialGradient>
+            <linearGradient id="mmSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A6E80"/><stop offset="1" stop-color="#03141A"/></linearGradient>
+            <linearGradient id="mmBeam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFE7A3" stop-opacity=".75"/><stop offset="1" stop-color="#FFE7A3" stop-opacity="0"/></linearGradient>
+            <linearGradient id="mmRay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1C2" stop-opacity=".5"/><stop offset="1" stop-color="#FFF1C2" stop-opacity="0"/></linearGradient>
+          </defs>
+          <rect width="1600" height="1000" fill="url(#mmNight)"/>
+          <rect class="mm-dawn" width="1600" height="1000" fill="url(#mmDawn)"/>
+          <g class="mm-stars" fill="#FFFFFF"><circle cx="160" cy="120" r="2"/><circle cx="420" cy="70" r="1.5"/><circle cx="610" cy="190" r="2"/><circle cx="880" cy="90" r="1.6"/><circle cx="1110" cy="160" r="2.2"/><circle cx="1330" cy="80" r="1.5"/><circle cx="1490" cy="210" r="2"/><circle cx="300" cy="260" r="1.4"/><circle cx="1220" cy="300" r="1.6"/><circle cx="760" cy="320" r="1.3"/></g>
+          <g class="mm-rays" style="transform-origin: 800px 640px"><g class="mm-spin" style="transform-origin: 800px 640px">
+            <path d="M800 640 L760 -400 L840 -400 Z" fill="url(#mmRay)"/><path d="M800 640 L380 -300 L470 -330 Z" fill="url(#mmRay)"/><path d="M800 640 L1130 -330 L1220 -300 Z" fill="url(#mmRay)"/><path d="M800 640 L40 0 L110 -60 Z" fill="url(#mmRay)"/><path d="M800 640 L1490 -60 L1560 0 Z" fill="url(#mmRay)"/><path d="M800 640 L-100 330 L-60 250 Z" fill="url(#mmRay)"/><path d="M800 640 L1660 250 L1700 330 Z" fill="url(#mmRay)"/>
+          </g></g>
+          <g class="mm-sun"><circle cx="800" cy="640" r="330" fill="url(#mmGlow)"/><circle cx="800" cy="640" r="118" fill="url(#mmSun)"/></g>
+          <!-- les deux collines des Mamelles -->
+          <path class="mm-far" d="M0 720 C120 690 220 640 330 600 C430 562 520 560 610 610 C680 650 720 676 790 668 C880 656 930 560 1040 520 C1150 480 1240 520 1320 590 C1400 660 1500 690 1600 700 L1600 1000 L0 1000 Z" fill="#0B3A45"/>
+          <!-- le phare des Mamelles -->
+          <g class="mm-far">
+            <g class="mm-beam" style="transform-origin: 1052px 438px"><path d="M1052 438 L1600 360 L1600 520 Z" fill="url(#mmBeam)"/><path d="M1052 438 L500 360 L500 520 Z" fill="url(#mmBeam)" transform="rotate(180 1052 438) scale(1 -1) translate(0 -876)"/></g>
+            <rect x="1036" y="448" width="32" height="76" rx="4" fill="#E9EEEE"/><rect x="1032" y="430" width="40" height="22" rx="4" fill="#04171B"/><rect x="1040" y="434" width="24" height="14" rx="3" fill="#FFE7A3"/><path d="M1030 430 L1052 412 L1074 430 Z" fill="#04171B"/>
+          </g>
+          <!-- mer -->
+          <rect class="mm-sea" x="0" y="760" width="1600" height="240" fill="url(#mmSea)"/>
+          <g class="mm-shine" stroke="#FFD25A" stroke-linecap="round">
+            <path d="M700 790 H900" stroke-width="5"/><path d="M660 815 H940" stroke-width="4" opacity=".8"/><path d="M720 842 H880" stroke-width="4" opacity=".7"/><path d="M620 872 H980" stroke-width="3" opacity=".55"/><path d="M690 905 H910" stroke-width="3" opacity=".45"/><path d="M590 945 H1010" stroke-width="2.5" opacity=".35"/>
+          </g>
+          <!-- falaises de premier plan -->
+          <path class="mm-near" d="M0 820 C160 790 260 770 360 800 C430 820 470 860 560 880 L560 1000 L0 1000 Z M1600 800 C1460 780 1350 800 1260 840 C1200 868 1150 900 1080 920 L1080 1000 L1600 1000 Z" fill="#04171B"/>
+          <!-- oiseaux -->
+          <g class="mm-birds" fill="none" stroke="#04171B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M0 0 q12 -10 24 0 q12 -10 24 0"/><path d="M60 26 q9 -8 18 0 q9 -8 18 0"/><path d="M-40 40 q8 -7 16 0 q8 -7 16 0"/>
+          </g>
+        </svg>
         <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,.7) 100%)"></div>
       </div>
     </div>
     <!-- HUD drone -->
-    <div style="position: absolute; left: clamp(18px, 4vw, 40px); top: 92px; color: #FFFFFF; font-size: 12px; letter-spacing: .04em; display: flex; align-items: center; gap: 10px; animation: stl linear both; animation-timeline: --zoom; animation-range: contain 34% contain 46%"><span style="width: 8px; height: 8px; border-radius: 50%; background: #E5484D; animation: blk 1.2s ease-in-out infinite"></span>Vue drone · Dakar</div>
-    <p style="position: absolute; right: clamp(18px, 4vw, 40px); top: 92px; margin: 0; color: #FFFFFF; font-size: 12px; text-align: right; opacity: .85; animation: st linear both; animation-timeline: --zoom; animation-range: contain 34% contain 70%">Colobane · TER &amp; autoroute<br>14.6930° N · 17.4500° O</p>
-    <p style="position: absolute; right: clamp(18px, 4vw, 40px); top: 92px; margin: 0; color: #FFFFFF; font-size: 12px; text-align: right; opacity: .85; animation: stl linear both; animation-timeline: --zoom; animation-range: contain 66% contain 80%">Mosquée Massalikoul Djinane<br>Colobane, Dakar</p>
+    <div style="position: absolute; left: clamp(18px, 4vw, 40px); top: 92px; color: #FFFFFF; font-size: 12px; letter-spacing: .04em; display: flex; align-items: center; gap: 10px; animation: stl linear both; animation-timeline: --zoom; animation-range: contain 34% contain 46%"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FFB900; animation: blk 1.2s ease-in-out infinite"></span>Lever du jour · Dakar</div>
+    <p style="position: absolute; right: clamp(18px, 4vw, 40px); top: 92px; margin: 0; color: #FFFFFF; font-size: 12px; text-align: right; opacity: .85; animation: st linear both; animation-timeline: --zoom; animation-range: contain 34% contain 70%">Les Mamelles · Ouakam<br>Le point le plus à l'ouest de l'Afrique</p>
+    <p style="position: absolute; right: clamp(18px, 4vw, 40px); top: 92px; margin: 0; color: #FFFFFF; font-size: 12px; text-align: right; opacity: .85; animation: stl linear both; animation-timeline: --zoom; animation-range: contain 66% contain 80%">Le phare des Mamelles<br>Dakar s'éveille</p>
     <!-- titres -->
     <div style="position: absolute; left: clamp(18px, 4vw, 40px); bottom: 12%; color: #FFFFFF; animation: st linear both; animation-timeline: --zoom; animation-range: contain 40% contain 70%">
       <p style="margin: 0 0 12px; font-size: 14px; opacity: .8">Notre point de départ</p>
@@ -286,8 +349,7 @@ html.rx-dark .rxsw-sky i:nth-child(2n){animation-delay:.8s}
       <h2 style="margin: 0; font: 600 clamp(72px, 11vw, 180px)/.9 Poppins, sans-serif; letter-spacing: -0.055em">au monde.</h2>
       <p style="margin: 22px auto 0; max-width: 560px; font-size: 17px; line-height: 1.6; opacity: .9">Afrique de l'Ouest, Maghreb, Afrique centrale, Europe, Amérique du Nord, Moyen-Orient.</p>
     </div>
-    <p style="position: absolute; right: 16px; bottom: 10px; margin: 0; font-size: 10px; color: rgba(255,255,255,.5); animation: stl linear both; animation-timeline: --zoom; animation-range: contain 40% contain 60%">Vidéos : NOVACOMSENEGAL · Pixabay</p>
-  </div>
+      </div>
 </section>
 
 <!-- ================= WORD WHEEL ================= -->
@@ -654,7 +716,7 @@ html.rx-dark .rxsw-sky i:nth-child(2n){animation-delay:.8s}
 </footer>
 </div>
 </template>
-<script>window.__A = {"b1701bbff1e85d04e717378b010aa2cd": "key0.webp", "77596b1ec98ae091e94484622683215e": "icon3d.webp", "14ef0a4cde9d61d2935695adf667d44f": "phone-hand.webp", "6985eeb620fa071f626721540e7faaa2": "dakar-vue-aerienne.webp", "aa3c824958063c9afbc1d635d83adf96": "senegal-mangroves.webp", "69cb75bbf5ff87c1199ba53eba352a51": "coucher-de-soleil-senegal.webp", "c25e67c00ec965decae9c9a51446b0d0": "confettis-scene.webp", "b7d33dad6754af3bebc18be92b941c0a": "montage-video.webp", "79bb18d84f3d4b7aac5fb87aa427ada2": "ateliers-equipe.webp", "4ab75d14cc89775005e14abc0eebe08f": "communication-360-strategie.webp", "c79452f4ebe34c61f9c65e4ac0a300db": "studio-production-dakar.webp", "79afa542c3089cfefd493139dcd40612": "influence-senegal-createurs-contenu.webp", "6fe9c2bd3cfc3ad3a87804d7de1d8978": "reseaux-sociaux.webp", "b32fbde83e7fd6345c9943b06bc31e91": "web.webp", "136b7b5eabff3c262e7269f1a1a0da01": "talent-singom.webp", "dd112ce9ecce9b42082e779343dff6f1": "talent-cheikh-footstyle.webp", "2c68d0d87985904e271eb747dd78e06f": "talent-amina-sarr.webp", "293bdf538c3c1a2ac6e26cffc73d528b": "talent-bilou-xiv.webp", "3a9efbbf84b0342cf7b40547ebc53ea9": "talent-douceur-deve.webp", "eeb451f71e7a7b209800f122dd18ead0": "talent-ziggy.webp", "493e08752145e767990d0a426ff23dbc": "talent-yerim-jamess.webp", "cbfb2b67cdfea444e50f11d48fda55e7": "talent-biggy.webp", "ffd5d6f83fff88eef822f7050ca7355a": "talent-aba-naturelle.webp", "d71618991f37dd7c6d03a26788a368ee": "logo-shell.webp", "4387a9093b34633c3318f86fc1d9a358": "logo-orange-money.webp", "0175940ccb4e640a65846891011dd127": "logo-nsia-banque.webp", "1cc20a14ae0c3d38e92c13ca6c2e51e2": "logo-canal-plus.webp", "c212e8c86e04e1ef3fcc79f792108dda": "logo-yamaha.webp", "26730c3fb455b24cc5bc62a6d42f0527": "logo-nescafe.webp", "96bb2bcf6750234265df0a7fa24dda7c": "logo-ministere-economie-plan-cooperation.webp", "597d434accfc1759b254e277d1c751aa": "logo-nestle-gloria.webp", "4dffa0559223d53cc193eec74deeb217": "logo-uba.webp", "7bf3c5c5d5f3da27c87cba8fde738bfc": "logo-agrosine.webp", "03ef0f832397f5a13d2dfdeacf1905e6": "logo-sedima.webp", "5e5c6e8e29353185eaf62e9a0ed61863": "logo-seter.webp", "4a9c8bb458735447433d26a28e9cd61b": "logo-nouvelle-minoterie-africaine.webp", "004350a7e8b57319be133f02e95aff2c": "logo-unfpa.webp", "d51724ac6e1b82813d6d3f6337e0cf62": "logo-senegal-emergent.webp", "77b4970d5a1dcf77b0e2aaeccc56b131": "logo-crax-chips.webp", "8aa578b8b64c09e3704092920b59768a": "logo-h-ink.svg", "57a45541d4855f7bdda1f7a3062c1239": "logo-h-white.svg", "405c396bc2ba5bb05c780750462533f3": "logo-h-teal.svg", "c7be74feaa1ca9b71704fc0c549d24c7": "symbol-white.svg", "60f040bd2add21431feb3247398fff8d": "carte-senegal.webp", "9d6da098feb00899db4f4c32c5c933e1": "carte-dakar.webp", "389f3257e2c6cf9758645e1de9fb884b": "carte-reflex3d.webp", "49a5267f715ff622fc40b2ca15a4cd68": "dakar-348074.mp4", "5b59974efa0f5448d86b8a90c7280214": "dakar-348075.mp4", "b49b30a23a05ce5696903ffe6ca4cf6e": "dakar-348074_poster.webp", "b8abc8c424005d9fb10528cdecd4facb": "dakar-348075_poster.webp"};</script>
+<script>window.__A = {"b1701bbff1e85d04e717378b010aa2cd": "key0.webp", "77596b1ec98ae091e94484622683215e": "icon3d.webp", "14ef0a4cde9d61d2935695adf667d44f": "phone-hand.webp", "6985eeb620fa071f626721540e7faaa2": "dakar-vue-aerienne.webp", "aa3c824958063c9afbc1d635d83adf96": "senegal-mangroves.webp", "69cb75bbf5ff87c1199ba53eba352a51": "coucher-de-soleil-senegal.webp", "c25e67c00ec965decae9c9a51446b0d0": "confettis-scene.webp", "b7d33dad6754af3bebc18be92b941c0a": "montage-video.webp", "79bb18d84f3d4b7aac5fb87aa427ada2": "ateliers-equipe.webp", "4ab75d14cc89775005e14abc0eebe08f": "communication-360-strategie.webp", "c79452f4ebe34c61f9c65e4ac0a300db": "studio-production-dakar.webp", "79afa542c3089cfefd493139dcd40612": "influence-senegal-createurs-contenu.webp", "6fe9c2bd3cfc3ad3a87804d7de1d8978": "reseaux-sociaux.webp", "b32fbde83e7fd6345c9943b06bc31e91": "web.webp", "136b7b5eabff3c262e7269f1a1a0da01": "talent-singom.webp", "dd112ce9ecce9b42082e779343dff6f1": "talent-cheikh-footstyle.webp", "2c68d0d87985904e271eb747dd78e06f": "talent-amina-sarr.webp", "cbfb2b67cdfea444e50f11d48fda55e7": "talent-biggy.webp", "d71618991f37dd7c6d03a26788a368ee": "logo-shell.webp", "4387a9093b34633c3318f86fc1d9a358": "logo-orange-money.webp", "0175940ccb4e640a65846891011dd127": "logo-nsia-banque.webp", "1cc20a14ae0c3d38e92c13ca6c2e51e2": "logo-canal-plus.webp", "c212e8c86e04e1ef3fcc79f792108dda": "logo-yamaha.webp", "26730c3fb455b24cc5bc62a6d42f0527": "logo-nescafe.webp", "96bb2bcf6750234265df0a7fa24dda7c": "logo-ministere-economie-plan-cooperation.webp", "597d434accfc1759b254e277d1c751aa": "logo-nestle-gloria.webp", "4dffa0559223d53cc193eec74deeb217": "logo-uba.webp", "7bf3c5c5d5f3da27c87cba8fde738bfc": "logo-agrosine.webp", "03ef0f832397f5a13d2dfdeacf1905e6": "logo-sedima.webp", "5e5c6e8e29353185eaf62e9a0ed61863": "logo-seter.webp", "4a9c8bb458735447433d26a28e9cd61b": "logo-nouvelle-minoterie-africaine.webp", "004350a7e8b57319be133f02e95aff2c": "logo-unfpa.webp", "d51724ac6e1b82813d6d3f6337e0cf62": "logo-senegal-emergent.webp", "77b4970d5a1dcf77b0e2aaeccc56b131": "logo-crax-chips.webp", "8aa578b8b64c09e3704092920b59768a": "logo-h-ink.svg", "57a45541d4855f7bdda1f7a3062c1239": "logo-h-white.svg", "405c396bc2ba5bb05c780750462533f3": "logo-h-teal.svg", "c7be74feaa1ca9b71704fc0c549d24c7": "symbol-white.svg"};</script>
 <script src="/runtime.js"></script>
 <script>
 
