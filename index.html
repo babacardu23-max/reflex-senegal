@@ -245,6 +245,14 @@ html.rx-dark #equipe{background:#0B0C0C!important}
   .geo-t h2{font-size:38px}
   .rx-logo3d{zoom:.85}
 }
+
+/* ===== Une seule page : fondu entre chaque partie ===== */
+.rxroot>section,.rxroot>footer{position:relative}
+.rxroot>section::before,.rxroot>footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:clamp(140px,26vh,280px);background:linear-gradient(180deg,var(--fade-from,transparent) 0%,color-mix(in srgb,var(--fade-from,transparent) 55%,transparent) 40%,transparent 100%);z-index:7;pointer-events:none}
+.rxroot>section:not(#nous-trouver)::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:clamp(90px,16vh,180px);background:linear-gradient(0deg,var(--fade-to,transparent) 0%,color-mix(in srgb,var(--fade-to,transparent) 50%,transparent) 45%,transparent 100%);z-index:7;pointer-events:none}
+.rxroot>section,.rxroot>footer{animation:secIn linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+@keyframes secIn{from{opacity:.5}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.rxroot>section,.rxroot>footer{animation:none}}
 /* ===== Thème clair / sombre ===== */
 .lg-white{display:none}html.rx-dark .lg-ink{display:none!important}html.rx-dark .lg-white{display:block}
 .rxroot,.rxroot .lt,.rxhead{transition:background-color .6s,color .6s}
@@ -356,7 +364,7 @@ html.rx-dark .rxsw-sky i:nth-child(2n){animation-delay:.8s}
 </section>
 
 <!-- ================= IMMERSIF 1 — LE R S'OUVRE SUR LE MONUMENT DE LA RENAISSANCE (lecture automatique) ================= -->
-<section id="dakar-monde" class="dm" aria-label="De Dakar au monde" style="position: relative; height: min(100vh, 900px); background: #EDEDEB; overflow: hidden">
+<section id="dakar-monde" data-edge="#04171B" class="dm" aria-label="De Dakar au monde" style="position: relative; height: min(100vh, 900px); background: #EDEDEB; overflow: hidden">
   <svg width="0" height="0" aria-hidden="true" style="position: absolute">
     <filter id="rxTeal" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.016 0.024 0.169 0.75"/><feFuncG type="table" tableValues="0.09 0.435 0.702 0.95"/><feFuncB type="table" tableValues="0.106 0.518 0.812 0.97"/></feComponentTransfer></filter>
     <filter id="rxDuo" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.016 0.024 0.169 1 1"/><feFuncG type="table" tableValues="0.09 0.435 0.702 0.725 0.88"/><feFuncB type="table" tableValues="0.106 0.518 0.812 0 0.45"/></feComponentTransfer></filter>
@@ -743,6 +751,12 @@ html.rx-dark .rxsw-sky i:nth-child(2n){animation-delay:.8s}
 class Component extends DCLogic {
   constructor(p) { super(p); this.state = { c: 0, w: 0, cat: 'tous', sp: 0, cur: 0, hold: false, tm: 0, tmHold: false }; }
   componentDidMount() {
+    // fondu : chaque partie part de la couleur de celle d'avant
+    this._fade = () => { try { const root = document.querySelector('.rxroot'); if (!root) return; const base = getComputedStyle(root).backgroundColor; let prev = null;
+      [...root.children].forEach((el) => { if (!/^(SECTION|FOOTER)$/.test(el.tagName)) { prev = el; return; } let bg = prev ? (prev.dataset && prev.dataset.edge) || getComputedStyle(prev).backgroundColor : base; if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = base; if (prev && prev.tagName === 'HEADER') bg = 'transparent'; el.style.setProperty('--fade-from', bg); prev = el; });
+      const secs = [...root.children].filter((e) => /^(SECTION|FOOTER)$/.test(e.tagName)); secs.forEach((el, i) => { const nx = secs[i + 1]; let bg = nx ? getComputedStyle(nx).backgroundColor : base; if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = base; el.style.setProperty('--fade-to', bg); }); } catch (e) {} };
+    this._fade(); setTimeout(this._fade, 300); setTimeout(this._fade, 1200);
+    try { this._mo = new MutationObserver(() => { setTimeout(this._fade, 50); setTimeout(this._fade, 700); }); this._mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
     try { const dm = document.getElementById('dakar-monde'); if (dm) { this._dm = new IntersectionObserver((es) => { es.forEach((e) => { if (e.intersectionRatio >= 0.45 && !dm.classList.contains('play')) { void dm.offsetWidth; dm.classList.add('play'); } else if (e.intersectionRatio < 0.05) dm.classList.remove('play'); }); }, { threshold: [0, 0.05, 0.45] }); this._dm.observe(dm); } } catch (e) {}
     try { if (localStorage.getItem('rx-theme') === 'dark') document.documentElement.classList.add('rx-dark'); } catch (e) {}
     this._s = setInterval(() => { if (!this.state.hold && !document.hidden) this.setState({ cur: this.state.cur + 1 }); }, 4200);
