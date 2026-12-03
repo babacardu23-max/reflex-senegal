@@ -53,6 +53,43 @@ section p,section h3{animation:r3d linear both;animation-timeline:view();animati
 .tc .ov{opacity:0;transform:translateY(14px);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}.tc:hover .ov{opacity:1;transform:none}.tc:hover .ov .cnt{animation:count 1.5s cubic-bezier(.16,1,.3,1) .1s both}.tc .ov .cnt{--n:var(--to)}
 input,select,textarea{font:inherit}
 
+
+/* ===== Équipe : accordéon ===== */
+.tm-row{display:flex;gap:10px;height:clamp(420px,44vw,560px)}
+.tm{position:relative;flex:1 1 0;min-width:0;border-radius:24px;overflow:hidden;cursor:pointer;outline:none;transition:flex 1s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
+.tm-row:hover .tm{flex:1 1 0}
+.tm.on,.tm-row:hover .tm:hover,.tm:focus-visible{flex:5.5 1 0}
+.tm:focus-visible{box-shadow:0 0 0 3px #F2C21B}
+.tm-bg{position:absolute;inset:0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .8s}
+.tm.on .tm-bg,.tm:hover .tm-bg{transform:scale(1.06)}
+.tm-ini{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) scale(.6);font:700 clamp(90px,11vw,170px)/1 Poppins,sans-serif;letter-spacing:-.07em;color:rgba(255,255,255,.16);opacity:0;transition:opacity .8s,transform 1s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.tm-num{position:absolute;left:18px;top:16px;font:600 12px Poppins,sans-serif;color:rgba(255,255,255,.75)}
+.tm-v{position:absolute;left:50%;bottom:22px;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;white-space:nowrap;font:500 15px Poppins,sans-serif;letter-spacing:-.01em;color:#FFFFFF;transition:opacity .5s}
+.tm-info{position:absolute;left:22px;right:22px;bottom:22px;opacity:0;transform:translateY(16px);transition:opacity .6s .15s,transform .8s .15s cubic-bezier(.2,.8,.2,1)}
+.tm.on .tm-ini,.tm-row:hover .tm:hover .tm-ini,.tm:focus-visible .tm-ini{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.tm.on .tm-info,.tm-row:hover .tm:hover .tm-info,.tm:focus-visible .tm-info{opacity:1;transform:none}
+.tm.on .tm-v,.tm-row:hover .tm:hover .tm-v,.tm:focus-visible .tm-v{opacity:0}
+.tm-row:hover .tm.on:not(:hover) .tm-info,.tm-row:hover .tm.on:not(:hover) .tm-ini{opacity:0}
+.tm-row:hover .tm.on:not(:hover) .tm-v{opacity:1}
+@media (max-width:760px){.tm-row{flex-direction:column;height:auto}.tm{height:74px;flex:none!important}.tm.on,.tm:hover{height:300px}.tm-v{writing-mode:horizontal-tb;transform:none;left:70px;bottom:auto;top:26px}}
+/* ===== Nous trouver : de la Terre au studio ===== */
+.geo-stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 18%,#fff8,transparent),radial-gradient(1px 1px at 72% 12%,#fff6,transparent),radial-gradient(1.5px 1.5px at 38% 78%,#fff7,transparent),radial-gradient(1px 1px at 88% 64%,#fff5,transparent),radial-gradient(1px 1px at 22% 58%,#fff4,transparent),radial-gradient(1.5px 1.5px at 58% 34%,#fff6,transparent),radial-gradient(1px 1px at 92% 88%,#fff5,transparent),radial-gradient(1px 1px at 6% 90%,#fff4,transparent);animation:tw 6s ease-in-out infinite alternate}
+.geo-globe{position:absolute;left:-300px;top:-300px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#1C6E80 0%,#0B3A47 38%,#04171B 72%);box-shadow:inset -40px -50px 120px rgba(0,0,0,.75),0 0 0 2px rgba(43,179,207,.25),0 0 120px rgba(43,179,207,.35);overflow:hidden;animation:geozoom linear both;animation-timeline:--geo;animation-range:contain 0% contain 100%}
+.geo-lat,.geo-lng{position:absolute;border:1px solid rgba(143,201,211,.14);border-radius:50%}
+.geo-globe i{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#FFB900;box-shadow:0 0 12px rgba(255,185,0,.9);animation:blk 1.6s ease-in-out infinite}
+.geo-home{position:absolute;left:41%;top:44%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#FFB900;border:2px solid #04171B;box-shadow:0 0 0 6px rgba(255,185,0,.3),0 0 30px rgba(255,185,0,1)}
+@keyframes geozoom{0%{transform:scale(.62) rotate(-8deg)}55%{transform:scale(1.4) rotate(0)}100%{transform:scale(9) translate(9%,6%)}}
+.geo.is-live .geo-fallback{display:none}
+.geo-t{position:absolute;z-index:5;left:0;right:0;top:11%;text-align:center;padding:0 20px;pointer-events:none;animation:st linear both;animation-timeline:--geo}
+.geo-t p{margin:0 0 10px;font-size:14px;color:#8FC9D3}
+.geo-t h2{margin:0;font:600 clamp(40px,5vw,76px)/1 Poppins,sans-serif;letter-spacing:-.045em;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.rx-dot{width:10px;height:10px;border-radius:50%;background:#FFB900;box-shadow:0 0 12px rgba(255,185,0,.95);animation:blk 1.6s ease-in-out infinite}
+.rx-home{position:relative;width:20px;height:20px}
+.rx-home i{position:absolute;inset:0;border-radius:50%;border:2px solid #FFB900;animation:geoping 2.2s cubic-bezier(.2,.7,.3,1) infinite}
+.rx-home i+i{animation-delay:1.1s}
+.rx-home b{position:absolute;inset:0;border-radius:50%;background:#FFB900;border:3px solid #04171B;box-shadow:0 0 26px rgba(255,185,0,.95)}
+.rx-home span{position:absolute;left:28px;top:-30px;padding:8px 12px;border-radius:10px;background:#FFB900;color:#04171B;font:600 14px Poppins,sans-serif;white-space:nowrap;box-shadow:0 14px 30px -10px rgba(0,0,0,.7)}
+html.rx-dark #equipe{background:#0B0C0C!important}
 /* ===== Talents : bobine 3D ===== */
 .rl-card{position:absolute;left:0;top:0;padding:0;border:none;background:none;cursor:pointer;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .7s,filter .7s;will-change:transform}
 .rl-card:focus-visible{outline:2px solid #F2C21B;outline-offset:6px;border-radius:26px}
@@ -106,6 +143,7 @@ html.rx-dark .rxsw-sky i:nth-child(2n){animation-delay:.8s}
 @media (max-width:900px){.g2{grid-template-columns:1fr!important}.g3{grid-template-columns:1fr!important}.g4{grid-template-columns:repeat(2,minmax(0,1fr))!important}.g6{grid-template-columns:repeat(3,minmax(0,1fr))!important}.hm{display:none!important}}
 </style>
 
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
 <style>#app{display:block}</style>
 </head>
 <body>
@@ -118,7 +156,7 @@ html.rx-dark .rxsw-sky i:nth-child(2n){animation-delay:.8s}
   <div style="max-width: 1360px; margin: 0 auto; padding: 18px clamp(18px, 4vw, 40px); display: flex; align-items: center; justify-content: space-between; gap: 20px">
     <a href="#top" aria-label="Reflex — accueil"><img class="lg-ink" src="/assets/logo-h-ink.svg" alt="Reflex" style="height: 28px; display: block"><img class="lg-white" src="/assets/logo-h-white.svg" alt="" aria-hidden="true" style="height: 28px"></a>
     <nav class="hm" aria-label="Navigation principale" style="display: flex; gap: 34px; font-size: 14px; color: #5E6263">
-      <a href="#expertises">Expertises</a><a href="#talents">Talents</a><a href="#studio">Studio</a><a href="#journal">Journal</a><a href="#clients">Clients</a>
+      <a href="#expertises">Expertises</a><a href="#talents">Talents</a><a href="#equipe">Équipe</a><a href="#studio">Studio</a><a href="#journal">Journal</a><a href="#clients">Clients</a>
     </nav>
 <div style="display: flex; align-items: center; gap: 14px">
     <button class="rxsw" onClick="{{toggleTheme}}" aria-label="Basculer entre le mode clair et le mode sombre" title="Clair / Sombre">
@@ -447,46 +485,39 @@ html.rx-dark .rxsw-sky i:nth-child(2n){animation-delay:.8s}
   </div>
 </section>
 
-<!-- ================= NOUS TROUVER — PLONGÉE SUR LA CARTE RÉELLE ================= -->
-<section id="nous-trouver" aria-label="Nous trouver : du Sénégal jusqu'au studio Reflex" style="position: relative; height: 2500px; background: #071119; color: #FFFFFF; view-timeline: --geo block">
-  <div class="pin">
-    <div style="position: absolute; left: calc(50% - 13.765vw); top: calc(50% - 32.176vw); width: 100vw; height: 70.588vw; transform-origin: 13.76% 45.58%; animation: geoA linear both; animation-timeline: --geo; animation-range: contain 0% contain 100%">
-      <img src="/assets/carte-senegal.webp" alt="Carte du Sénégal aux couleurs Reflex" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
-      <span style="position: absolute; left: 14.06%; top: 46.17%; width: 10px; height: 10px; margin: -5.0px 0 0 -5.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 0.00s ease-in-out infinite"></span><span style="position: absolute; left: 14.06%; top: 46.17%; margin: -7px 0 0 10px; font: 500 12px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Dakar</span><span style="position: absolute; left: 21.18%; top: 44.17%; width: 10px; height: 10px; margin: -5.0px 0 0 -5.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 0.23s ease-in-out infinite"></span><span style="position: absolute; left: 21.18%; top: 44.17%; margin: -7px 0 0 10px; font: 500 12px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Thiès</span><span style="position: absolute; left: 30.65%; top: 46.92%; width: 10px; height: 10px; margin: -5.0px 0 0 -5.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 0.46s ease-in-out infinite"></span><span style="position: absolute; left: 30.65%; top: 46.92%; margin: -7px 0 0 10px; font: 500 12px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Diourbel</span><span style="position: absolute; left: 28.24%; top: 53.25%; width: 10px; height: 10px; margin: -5.0px 0 0 -5.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 0.69s ease-in-out infinite"></span><span style="position: absolute; left: 28.24%; top: 53.25%; margin: -7px 0 0 10px; font: 500 12px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Fatick</span><span style="position: absolute; left: 32.82%; top: 56.92%; width: 10px; height: 10px; margin: -5.0px 0 0 -5.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 0.92s ease-in-out infinite"></span><span style="position: absolute; left: 32.82%; top: 56.92%; margin: -7px 0 0 10px; font: 500 12px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Kaolack</span><span style="position: absolute; left: 39.94%; top: 57.83%; width: 10px; height: 10px; margin: -5.0px 0 0 -5.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 1.15s ease-in-out infinite"></span><span style="position: absolute; left: 39.94%; top: 57.83%; margin: -7px 0 0 10px; font: 500 12px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Kaffrine</span><span style="position: absolute; left: 30.76%; top: 27.67%; width: 10px; height: 10px; margin: -5.0px 0 0 -5.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 1.38s ease-in-out infinite"></span><span style="position: absolute; left: 30.76%; top: 27.67%; margin: -7px 0 0 10px; font: 500 12px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Louga</span><span style="position: absolute; left: 27.18%; top: 19.58%; width: 10px; height: 10px; margin: -5.0px 0 0 -5.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 0.01s ease-in-out infinite"></span><span style="position: absolute; left: 27.18%; top: 19.58%; margin: -7px 0 0 10px; font: 500 12px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Saint-Louis</span><span style="position: absolute; left: 71.29%; top: 26.83%; width: 10px; height: 10px; margin: -5.0px 0 0 -5.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 0.24s ease-in-out infinite"></span><span style="position: absolute; left: 71.29%; top: 26.83%; margin: -7px 0 0 10px; font: 500 12px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Matam</span><span style="position: absolute; left: 65.65%; top: 64.58%; width: 10px; height: 10px; margin: -5.0px 0 0 -5.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 0.47s ease-in-out infinite"></span><span style="position: absolute; left: 65.65%; top: 64.58%; margin: -7px 0 0 10px; font: 500 12px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Tambacounda</span><span style="position: absolute; left: 86.06%; top: 88.58%; width: 10px; height: 10px; margin: -5.0px 0 0 -5.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 0.70s ease-in-out infinite"></span><span style="position: absolute; left: 86.06%; top: 88.58%; margin: -7px 0 0 10px; font: 500 12px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Kédougou</span><span style="position: absolute; left: 48.29%; top: 82.00%; width: 10px; height: 10px; margin: -5.0px 0 0 -5.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 0.93s ease-in-out infinite"></span><span style="position: absolute; left: 48.29%; top: 82.00%; margin: -7px 0 0 10px; font: 500 12px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Kolda</span><span style="position: absolute; left: 39.88%; top: 85.67%; width: 10px; height: 10px; margin: -5.0px 0 0 -5.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 1.16s ease-in-out infinite"></span><span style="position: absolute; left: 39.88%; top: 85.67%; margin: -7px 0 0 10px; font: 500 12px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Sédhiou</span><span style="position: absolute; left: 30.12%; top: 88.42%; width: 10px; height: 10px; margin: -5.0px 0 0 -5.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 1.39s ease-in-out infinite"></span><span style="position: absolute; left: 30.12%; top: 88.42%; margin: -7px 0 0 10px; font: 500 12px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Ziguinchor</span><span style="position: absolute; left: 35.41%; top: 42.67%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 0.02s ease-in-out infinite"></span><span style="position: absolute; left: 35.41%; top: 42.67%; margin: -7px 0 0 7px; font: 500 12px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Touba</span><span style="position: absolute; left: 20.65%; top: 51.58%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 0.25s ease-in-out infinite"></span><span style="position: absolute; left: 20.65%; top: 51.58%; margin: -7px 0 0 7px; font: 500 12px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Mbour</span><span style="position: absolute; left: 23.65%; top: 91.92%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 0.48s ease-in-out infinite"></span><span style="position: absolute; left: 23.65%; top: 91.92%; margin: -7px 0 0 7px; font: 500 12px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Cap Skirring</span><span style="position: absolute; left: 17.00%; top: 43.25%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 0.71s ease-in-out infinite"></span><span style="position: absolute; left: 17.00%; top: 43.25%; margin: -7px 0 0 7px; font: 500 12px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Lac Rose</span><span style="position: absolute; left: 13.76%; top: 45.58%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #FFB900; border: 2px solid #04171B; box-shadow: 0 0 0 6px rgba(255,185,0,.25), 0 0 24px rgba(255,185,0,.9)"></span>
-    </div>
-    <div style="position: absolute; left: calc(50% - 26.533vw); top: calc(50% - 17.200vw); width: 100vw; height: 53.333vw; transform-origin: 26.53% 32.25%; animation: geoB linear both; animation-timeline: --geo; animation-range: contain 0% contain 100%">
-      <img src="/assets/carte-dakar.webp" alt="Carte de Dakar aux couleurs Reflex" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
-      <span style="position: absolute; left: 34.27%; top: 77.58%; width: 8px; height: 8px; margin: -4.0px 0 0 -4.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 0.00s ease-in-out infinite"></span><span style="position: absolute; left: 34.27%; top: 77.58%; margin: -7px 0 0 8px; font: 500 13px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Plateau</span><span style="position: absolute; left: 29.56%; top: 63.25%; width: 8px; height: 8px; margin: -4.0px 0 0 -4.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 0.23s ease-in-out infinite"></span><span style="position: absolute; left: 29.56%; top: 63.25%; margin: -7px 0 0 8px; font: 500 13px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Médina</span><span style="position: absolute; left: 23.78%; top: 53.17%; width: 8px; height: 8px; margin: -4.0px 0 0 -4.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 0.46s ease-in-out infinite"></span><span style="position: absolute; left: 23.78%; top: 53.17%; margin: -7px 0 0 8px; font: 500 13px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Fann</span><span style="position: absolute; left: 28.62%; top: 52.08%; width: 8px; height: 8px; margin: -4.0px 0 0 -4.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 0.69s ease-in-out infinite"></span><span style="position: absolute; left: 28.62%; top: 52.08%; margin: -7px 0 0 8px; font: 500 13px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Point E</span><span style="position: absolute; left: 20.58%; top: 41.50%; width: 8px; height: 8px; margin: -4.0px 0 0 -4.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 0.92s ease-in-out infinite"></span><span style="position: absolute; left: 20.58%; top: 41.50%; margin: -7px 0 0 8px; font: 500 13px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Mermoz</span><span style="position: absolute; left: 17.11%; top: 29.58%; width: 8px; height: 8px; margin: -4.0px 0 0 -4.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 1.15s ease-in-out infinite"></span><span style="position: absolute; left: 17.11%; top: 29.58%; margin: -7px 0 0 8px; font: 500 13px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Ouakam</span><span style="position: absolute; left: 11.87%; top: 13.83%; width: 8px; height: 8px; margin: -4.0px 0 0 -4.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 1.38s ease-in-out infinite"></span><span style="position: absolute; left: 11.87%; top: 13.83%; margin: -7px 0 0 8px; font: 500 13px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Ngor</span><span style="position: absolute; left: 7.64%; top: 15.08%; width: 8px; height: 8px; margin: -4.0px 0 0 -4.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 0.01s ease-in-out infinite"></span><span style="position: absolute; left: 7.64%; top: 15.08%; margin: -7px 0 0 8px; font: 500 13px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Almadies</span><span style="position: absolute; left: 24.98%; top: 13.42%; width: 8px; height: 8px; margin: -4.0px 0 0 -4.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 0.24s ease-in-out infinite"></span><span style="position: absolute; left: 24.98%; top: 13.42%; margin: -7px 0 0 8px; font: 500 13px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Yoff</span><span style="position: absolute; left: 36.04%; top: 25.83%; width: 8px; height: 8px; margin: -4.0px 0 0 -4.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 0.47s ease-in-out infinite"></span><span style="position: absolute; left: 36.04%; top: 25.83%; margin: -7px 0 0 8px; font: 500 13px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Grand Yoff</span><span style="position: absolute; left: 43.56%; top: 12.67%; width: 8px; height: 8px; margin: -4.0px 0 0 -4.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 0.70s ease-in-out infinite"></span><span style="position: absolute; left: 43.56%; top: 12.67%; margin: -7px 0 0 8px; font: 500 13px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Parcelles Assainies</span><span style="position: absolute; left: 31.02%; top: 39.83%; width: 8px; height: 8px; margin: -4.0px 0 0 -4.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 0.93s ease-in-out infinite"></span><span style="position: absolute; left: 31.02%; top: 39.83%; margin: -7px 0 0 8px; font: 500 13px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Liberté</span><span style="position: absolute; left: 36.98%; top: 44.25%; width: 8px; height: 8px; margin: -4.0px 0 0 -4.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 1.16s ease-in-out infinite"></span><span style="position: absolute; left: 36.98%; top: 44.25%; margin: -7px 0 0 8px; font: 500 13px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">HLM</span><span style="position: absolute; left: 44.18%; top: 38.25%; width: 8px; height: 8px; margin: -4.0px 0 0 -4.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 1.39s ease-in-out infinite"></span><span style="position: absolute; left: 44.18%; top: 38.25%; margin: -7px 0 0 8px; font: 500 13px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Hann</span><span style="position: absolute; left: 63.16%; top: 20.83%; width: 8px; height: 8px; margin: -4.0px 0 0 -4.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 0.02s ease-in-out infinite"></span><span style="position: absolute; left: 63.16%; top: 20.83%; margin: -7px 0 0 8px; font: 500 13px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Pikine</span><span style="position: absolute; left: 63.33%; top: 9.17%; width: 8px; height: 8px; margin: -4.0px 0 0 -4.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 0.25s ease-in-out infinite"></span><span style="position: absolute; left: 63.33%; top: 9.17%; margin: -7px 0 0 8px; font: 500 13px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Guédiawaye</span><span style="position: absolute; left: 95.96%; top: 14.42%; width: 8px; height: 8px; margin: -4.0px 0 0 -4.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 0.48s ease-in-out infinite"></span><span style="position: absolute; left: 95.96%; top: 14.42%; margin: -7px 0 0 8px; font: 500 13px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Keur Massar</span><span style="position: absolute; left: 56.31%; top: 86.17%; width: 8px; height: 8px; margin: -4.0px 0 0 -4.0px; border-radius: 50%; background: #FFB900; box-shadow: 0 0 10px rgba(255,185,0,.7); animation: blk 1.6s 0.71s ease-in-out infinite"></span><span style="position: absolute; left: 56.31%; top: 86.17%; margin: -7px 0 0 8px; font: 500 13px Inter, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; text-shadow: 0 1px 4px #04171B">Île de Gorée</span><span style="position: absolute; left: 26.53%; top: 32.25%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #FFB900; border: 3px solid #04171B; box-shadow: 0 0 0 8px rgba(255,185,0,.25), 0 0 30px rgba(255,185,0,.9)"></span><span style="position: absolute; left: 26.53%; top: 32.25%; margin: -12px 0 0 18px; padding: 5px 10px; border-radius: 8px; background: #FFB900; color: #04171B; font: 600 12px Poppins, sans-serif; white-space: nowrap">Reflex</span>
-    </div>
-    <div style="position: absolute; left: calc(50% - 50.000vw); top: calc(50% - 31.250vw); width: 100vw; height: 62.500vw; transform-origin: 50.00% 50.00%; animation: geoC linear both; animation-timeline: --geo; animation-range: contain 0% contain 100%">
-      <img src="/assets/carte-reflex3d.webp" alt="Vue 3D du quartier de Sacré-Cœur 3, VDN, à Dakar" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
-      <span style="position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px">
-        <span style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid #FFB900; animation: geoping 2.2s cubic-bezier(.2,.7,.3,1) infinite"></span>
-        <span style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid #FFB900; animation: geoping 2.2s 1.1s cubic-bezier(.2,.7,.3,1) infinite"></span>
-        <span style="position: absolute; inset: 0; border-radius: 50%; background: #FFB900; border: 3px solid #04171B; box-shadow: 0 0 26px rgba(255,185,0,.9)"></span>
-        <span style="position: absolute; left: 30px; top: -34px; padding: 9px 14px; border-radius: 12px; background: #FFB900; color: #04171B; font: 600 15px Poppins, sans-serif; white-space: nowrap; box-shadow: 0 16px 30px -12px rgba(0,0,0,.7)">Reflex Sénégal<span style="display: block; font: 500 11px Inter, sans-serif; opacity: .75">Sacré-Cœur 3 · VDN · Dakar</span></span>
-      </span>
-    </div>
-    <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 45%, #071119 100%), linear-gradient(180deg, #0B0C0C 0%, transparent 16%, transparent 84%, #071119 100%)"></div>
-    <div style="position: absolute; left: 0; right: 0; top: 11%; text-align: center; padding: 0 20px; animation: st linear both; animation-timeline: --geo; animation-range: contain 0% contain 32%">
-      <p style="margin: 0 0 10px; font-size: 14px; color: #8FC9D3">Nous trouver — 01</p>
-      <h2 style="margin: 0; font: 600 clamp(40px, 5vw, 76px)/1 Poppins, sans-serif; letter-spacing: -0.045em">Le Sénégal.</h2>
-    </div>
-    <div style="position: absolute; left: 0; right: 0; top: 11%; text-align: center; padding: 0 20px; animation: st linear both; animation-timeline: --geo; animation-range: contain 33% contain 66%">
-      <p style="margin: 0 0 10px; font-size: 14px; color: #8FC9D3">Nous trouver — 02</p>
-      <h2 style="margin: 0; font: 600 clamp(40px, 5vw, 76px)/1 Poppins, sans-serif; letter-spacing: -0.045em">Dakar.</h2>
-    </div>
-    <div style="position: absolute; left: clamp(18px, 4vw, 40px); bottom: 8%; width: min(360px, calc(100% - 36px)); padding: 24px; border-radius: 22px; background: rgba(4,23,27,.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(43,179,207,.28); animation: stl linear both; animation-timeline: --geo; animation-range: contain 70% contain 96%">
-      <p style="margin: 0 0 8px; font-size: 13px; color: #8FC9D3; display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FFB900; animation: blk 1.6s ease-in-out infinite"></span>Nous trouver — 03</p>
-      <h2 style="margin: 0 0 6px; font: 600 34px/1.05 Poppins, sans-serif; letter-spacing: -0.04em">Sacré-Cœur 3,<br>VDN.</h2>
-      <p style="margin: 0 0 6px; font-size: 15px; line-height: 1.55; color: #C9DDE1">Le studio Reflex, à deux pas de la VDN, Dakar.</p>
-      <p style="margin: 0 0 18px; font-size: 12px; color: #8FC9D3">14.7225° N · 17.4700° O</p>
-      <div style="display: flex; flex-wrap: wrap; gap: 8px">
-        <a class="b3d" href="https://www.google.com/maps/dir/?api=1&amp;destination=14.7225,-17.4700" style="padding: 12px 18px; border-radius: 999px; background: #FFB900; color: #04171B; font: 600 14px Poppins, sans-serif"><span class="rl"><span>Itinéraire ↗</span><span aria-hidden="true">Itinéraire ↗</span></span></a>
-        <a class="b3d" href="#contact" style="padding: 12px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.4); color: #FFFFFF; font: 500 14px Poppins, sans-serif"><span class="rl"><span>Prendre rendez-vous</span><span aria-hidden="true">Prendre rendez-vous</span></span></a>
+<!-- ================= NOUS TROUVER — DE LA TERRE AU STUDIO ================= -->
+<section id="nous-trouver" class="geo" aria-label="Nous trouver : de la Terre jusqu'au studio Reflex" style="position: relative; height: 2800px; background: #02070A; color: #FFFFFF; view-timeline: --geo block">
+  <div class="pin" style="overflow: hidden">
+    <!-- étoiles -->
+    <div aria-hidden="true" class="geo-stars"></div>
+    <!-- carte réelle (montée en ligne) -->
+    <div id="rxmap" aria-hidden="true" style="position: absolute; inset: 0"></div>
+    <!-- aperçu : la Terre et ses points -->
+    <div class="geo-fallback" aria-hidden="true" style="position: absolute; left: 50%; top: 54%; width: 0; height: 0">
+      <div class="geo-globe">
+        <span class="geo-lat" style="inset: 12% 0"></span><span class="geo-lat" style="inset: 30% 0"></span><span class="geo-lat" style="inset: 46% 0"></span>
+        <span class="geo-lng" style="inset: 0 30%"></span><span class="geo-lng" style="inset: 0 12%"></span><span class="geo-lng" style="inset: 0 46%"></span>
+        <sc-for list="{{geoDots}}" as="g" hint-placeholder-count="12"><i style="{{g.style}}"></i></sc-for>
+        <b class="geo-home"></b>
       </div>
     </div>
-    <p style="position: absolute; right: 18px; bottom: 12px; margin: 0; font-size: 10px; color: rgba(255,255,255,.45)">© OpenFreeMap · © OpenMapTiles · Données © contributeurs OpenStreetMap</p>
+    <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 75% at 50% 52%, transparent 50%, rgba(2,7,10,.9) 100%)"></div>
+    <!-- titres -->
+    <div class="geo-t" style="animation-range: contain 0% contain 26%"><p>Nous trouver — 01</p><h2>De Dakar<br>au monde.</h2></div>
+    <div class="geo-t" style="animation-range: contain 26% contain 52%"><p>Nous trouver — 02</p><h2>Le Sénégal.</h2></div>
+    <div class="geo-t" style="animation-range: contain 52% contain 74%"><p>Nous trouver — 03</p><h2>Dakar, Sacré-Cœur 3.</h2></div>
+    <!-- fiche -->
+    <div style="position: absolute; z-index: 5; left: clamp(18px, 4vw, 40px); bottom: 8%; width: min(380px, calc(100% - 36px)); padding: 24px; border-radius: 22px; background: rgba(4,23,27,.84); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(255,185,0,.3); animation: stl linear both; animation-timeline: --geo; animation-range: contain 76% contain 97%">
+      <p style="margin: 0 0 8px; font-size: 13px; color: #8FC9D3; display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FFB900; animation: blk 1.6s ease-in-out infinite"></span>Nous trouver — 04 · vous êtes arrivés</p>
+      <h2 style="margin: 0 0 6px; font: 600 34px/1.05 Poppins, sans-serif; letter-spacing: -0.04em">Reflex Sénégal</h2>
+      <p style="margin: 0 0 4px; font-size: 15px; line-height: 1.55; color: #C9DDE1">Sacré-Cœur 3, VDN — Dakar, Sénégal</p>
+      <p style="margin: 0 0 18px; font-size: 12px; color: #8FC9D3; font-variant-numeric: tabular-nums">14.71684° N · 17.47198° O · PG8H+P6</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <a class="b3d" href="https://www.google.com/maps/dir/?api=1&amp;destination=14.7168405,-17.4719813" target="_blank" rel="noopener" style="padding: 12px 18px; border-radius: 999px; background: #FFB900; color: #04171B; font: 600 14px Poppins, sans-serif"><span class="rl"><span>Itinéraire ↗</span><span aria-hidden="true">Itinéraire ↗</span></span></a>
+        <a class="b3d" href="tel:+221338232196" style="padding: 12px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.4); color: #FFFFFF; font: 500 14px Poppins, sans-serif"><span class="rl"><span>33 823 21 96</span><span aria-hidden="true">33 823 21 96</span></span></a>
+      </div>
+    </div>
+    <p id="rxmap-credit" style="position: absolute; z-index: 5; right: 18px; bottom: 12px; margin: 0; font-size: 10px; color: rgba(255,255,255,.45)"></p>
   </div>
 </section>
 
@@ -501,6 +532,34 @@ html.rx-dark .rxsw-sky i:nth-child(2n){animation-delay:.8s}
       </sc-for>
     </div>
     
+  </div>
+</section>
+
+<!-- ================= L'ÉQUIPE — LES 10 RÉFLEXES ================= -->
+<section id="equipe" class="lt" style="position: relative; background: #EDEDEB; padding: clamp(80px, 9vw, 130px) clamp(18px, 4vw, 40px)">
+  <div style="max-width: 1360px; margin: 0 auto">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 40px">
+      <div>
+        <p style="margin: 0 0 12px; font-size: 13px; color: #5E6263">L'équipe — {{teamCount}} personnes, un seul réflexe</p>
+        <h2 style="margin: 0; font: 500 clamp(36px, 4.4vw, 68px)/1.02 Poppins, sans-serif; letter-spacing: -0.05em; color: #9A9D9D">Les gens derrière<br><span style="color: #111314">chaque réflexe.</span></h2>
+      </div>
+      <p style="margin: 0; max-width: 360px; font-size: 15px; line-height: 1.6; color: #5E6263">De la direction générale à la production, une équipe resserrée qui pense, crée et livre sous le même toit, à Sacré-Cœur 3.</p>
+    </div>
+    <div class="tm-row" onMouseEnter="{{teamHold}}" onMouseLeave="{{teamRelease}}">
+      <sc-for list="{{team}}" as="m" hint-placeholder-count="10">
+        <article class="{{m.cls}}" tabindex="0" aria-label="{{m.aria}}">
+          <div class="tm-bg" style="{{m.bg}}"></div>
+          <span class="tm-ini">{{m.ini}}</span>
+          <span class="tm-num">{{m.num}}</span>
+          <span class="tm-v">{{m.short}}</span>
+          <div class="tm-info">
+            <p style="margin: 0 0 4px; font-size: 12px; color: #BFE9F1">{{m.dept}}</p>
+            <h3 style="margin: 0; font: 600 24px/1.1 Poppins, sans-serif; letter-spacing: -0.03em; color: #FFFFFF">{{m.name}}</h3>
+            <p style="margin: 6px 0 0; font-size: 14px; color: #E6F4F7">{{m.role}}</p>
+          </div>
+        </article>
+      </sc-for>
+    </div>
   </div>
 </section>
 
@@ -537,7 +596,7 @@ html.rx-dark .rxsw-sky i:nth-child(2n){animation-delay:.8s}
 <footer style="background: #0B0C0C; color: #FFFFFF; padding: 70px clamp(18px, 4vw, 40px) 28px">
   <div style="max-width: 1360px; margin: 0 auto">
     <div class="g4" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; font-size: 14px; color: #A5A8A8">
-      <div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #5E6263">Explorer</span><a href="#expertises">Expertises</a><a href="#talents">Talents</a><a href="#studio">Studio</a><a href="#journal">Journal</a></div>
+      <div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #5E6263">Explorer</span><a href="#expertises">Expertises</a><a href="#talents">Talents</a><a href="#equipe">Équipe</a><a href="#studio">Studio</a><a href="#journal">Journal</a></div>
       <div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #5E6263">Suivre</span><a href="https://instagram.com/reflexsenegal">Instagram</a><a href="#contact">Facebook</a><a href="#contact">LinkedIn</a><a href="#contact">X</a></div>
       <div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #5E6263">Contact</span><a href="mailto:hello@reflexsenegal.com">hello@reflexsenegal.com</a><span>+221 33 823 21 96</span></div>
       <div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #5E6263">Adresse</span><span>Sacré-Cœur 3, VDN<br>Dakar, Sénégal</span></div>
@@ -553,14 +612,15 @@ html.rx-dark .rxsw-sky i:nth-child(2n){animation-delay:.8s}
 <script>
 
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { c: 0, w: 0, cat: 'tous', sp: 0, cur: 0, hold: false }; }
+  constructor(p) { super(p); this.state = { c: 0, w: 0, cat: 'tous', sp: 0, cur: 0, hold: false, tm: 0, tmHold: false }; }
   componentDidMount() {
     try { if (localStorage.getItem('rx-theme') === 'dark') document.documentElement.classList.add('rx-dark'); } catch (e) {}
+    this._t = setInterval(() => { if (!this.state.tmHold && !document.hidden) this.setState({ tm: this.state.tm + 1 }); }, 3200);
     this._s = setInterval(() => { if (!this.state.hold && !document.hidden) this.setState({ cur: this.state.cur + 1 }); }, 4200);
     this._a = setInterval(() => this.setState({ c: (this.state.c + 1) % 4 }), 3600);
     this._b = setInterval(() => this.setState({ w: this.state.w + 1 }), 1600);
   }
-  componentWillUnmount() { clearInterval(this._a); clearInterval(this._b); clearInterval(this._s); }
+  componentWillUnmount() { clearInterval(this._a); clearInterval(this._b); clearInterval(this._s); clearInterval(this._t); }
   renderVals() {
     const st = this.state;
     const B = (id) => '/assets/' + (window.__A[id] || id);
@@ -652,13 +712,34 @@ class Component extends DCLogic {
     const active = { ...act, stats: statsOf(act.so) };
     const reelIndex = filtered.map((t, i) => ({ name: t.name, ini: t.ini, go: go(i), style: i === cur ? 'background: #2BB3CF; color: #04171B; transform: scale(1.18)' : 'background: rgba(255,255,255,.08); color: #8A8D8D' }));
     const talents = filtered;
+    // L'équipe Reflex — 10 postes (noms et photos à fournir par Reflex)
+    const TEAM = [
+      ['Direction générale', 'General Manager', 'Direction', ''],
+      ['Direction de création', 'Directeur·rice de création', 'Création', ''],
+      ['Direction commerciale', 'Responsable commercial·e', 'Business', ''],
+      ['Gestion de projet', 'Chef·fe de projet', 'Production', ''],
+      ['Design graphique', 'Lead graphic designer', 'Création', 'Babacar Ndiaye'],
+      ['Social media', 'Social media manager', 'Digital', ''],
+      ['Communauté', 'Community manager', 'Digital', ''],
+      ['Motion design', 'Motion designer', 'Création', ''],
+      ['Image & son', 'Réalisateur·rice · vidéaste', 'Studio', ''],
+      ['Talents', 'Talent manager', 'Influence', '']
+    ];
+    const TB = ['linear-gradient(160deg,#0A86A0,#04171B 80%)', 'linear-gradient(160deg,#111314,#2E3436)', 'linear-gradient(160deg,#066F84,#0B0C0C 85%)', 'linear-gradient(160deg,#2BB3CF,#066F84 60%,#04171B)', 'linear-gradient(160deg,#F2C21B,#B07F00 45%,#1A1405)'];
+    const tmOn = st.tm % TEAM.length;
+    const team = TEAM.map(([dept, role, short, name], i) => ({ dept, role, short, name: name || role, num: String(i + 1).padStart(2, '0'),
+      ini: (name || dept).split(/[ ·]/).filter((w) => w.length > 2 || w === w.toUpperCase()).slice(0, 2).map((w) => w[0]).join('').toUpperCase(),
+      aria: (name ? name + ', ' : '') + role, cls: 'tm' + (i === tmOn ? ' on' : ''), bg: 'background: ' + TB[i % TB.length] }));
+    const GD = [[41, 44], [47, 30], [58, 36], [36, 62], [52, 54], [64, 50], [30, 40], [70, 28], [44, 74], [24, 30], [60, 70], [76, 58]];
+    const geoDots = GD.map(([x, y], i) => ({ style: 'left: ' + x + '%; top: ' + y + '%; animation-delay: ' + (i * 0.21).toFixed(2) + 's' }));
     const L = [['Shell', 'd71618991f37dd7c6d03a26788a368ee'], ['Orange Money', '4387a9093b34633c3318f86fc1d9a358'], ['NSIA Banque', '0175940ccb4e640a65846891011dd127'], ['Canal+', '1cc20a14ae0c3d38e92c13ca6c2e51e2'], ['Yamaha', 'c212e8c86e04e1ef3fcc79f792108dda'], ['Nescafé', '26730c3fb455b24cc5bc62a6d42f0527'], ['Ministère de l’Économie, du Plan et de la Coopération', '96bb2bcf6750234265df0a7fa24dda7c'], ['Nestlé Gloria', '597d434accfc1759b254e277d1c751aa'], ['UBA', '4dffa0559223d53cc193eec74deeb217'], ['Agrosine', '7bf3c5c5d5f3da27c87cba8fde738bfc'], ['Sedima', '03ef0f832397f5a13d2dfdeacf1905e6'], ['Seter', '5e5c6e8e29353185eaf62e9a0ed61863'], ['Nouvelle Minoterie Africaine', '4a9c8bb458735447433d26a28e9cd61b'], ['UNFPA', '004350a7e8b57319be133f02e95aff2c'], ['Sénégal Émergent', 'd51724ac6e1b82813d6d3f6337e0cf62'], ['Crax Chips', '77b4970d5a1dcf77b0e2aaeccc56b131']];
     const zones = [['Dakar', 'Siège'], ['Afrique de l’Ouest', 'Région'], ['Maghreb', 'International'], ['Afrique centrale', 'International'], ['Europe', 'International'], ['Amérique du Nord', 'International'], ['Moyen-Orient', 'International']].map(([name, tag], i) => ({ name, tag,
       style: 'font: 500 ' + (i === 0 ? '32px' : '24px') + ' Poppins, sans-serif; letter-spacing: -0.03em; ' + (i === 0 ? 'color: #066F84' : 'color: #111314; animation: lit linear both; animation-timeline: view(); animation-range: entry 100% cover 45%') }));
     const sp = [[8, 70, 34, '#F2C21B', 0], [22, 14, 22, '#FFFFFF', .6], [40, 82, 18, '#C9F7FF', 1.2], [62, 20, 28, '#F2C21B', .3], [78, 64, 20, '#FFFFFF', 1.6], [90, 38, 30, '#7BFFB0', .9], [52, 90, 16, '#FFFFFF', 2], [30, 40, 14, '#FFE58A', 1.4]];
     const sparkles = sp.map(([x, y, s, c, d]) => ({ c, style: 'position: absolute; left: ' + x + '%; top: ' + y + '%; width: ' + s + 'px; height: ' + s + 'px; animation: tw 3.2s ' + d + 's ease-in-out infinite' }));
     return {
-      heroCards, wheel, services, cats, talents,
+      heroCards, wheel, services, cats, talents, team, geoDots, teamCount: TEAM.length,
+      teamHold: () => this.setState({ tmHold: true }), teamRelease: () => this.setState({ tmHold: false }),
       toggleTheme: (e) => {
         const root = document.documentElement, b = e.currentTarget.getBoundingClientRect();
         root.style.setProperty('--tx', (b.left + b.width / 2) + 'px'); root.style.setProperty('--ty', (b.top + b.height / 2) + 'px');
@@ -692,5 +773,7 @@ class Component extends DCLogic {
 
 mountDC(document.getElementById('app'), Component, document.getElementById('tpl').content);
 </script>
+<script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js" defer></script>
+<script src="/map.js" defer></script>
 </body>
 </html>
