@@ -72,6 +72,31 @@ input,select,textarea{font:inherit}
 .tm-row:hover .tm.on:not(:hover) .tm-info,.tm-row:hover .tm.on:not(:hover) .tm-ini{opacity:0}
 .tm-row:hover .tm.on:not(:hover) .tm-v{opacity:1}
 @media (max-width:760px){.tm-row{flex-direction:column;height:auto}.tm{height:74px;flex:none!important}.tm.on,.tm:hover{height:300px}.tm-v{writing-mode:horizontal-tb;transform:none;left:70px;bottom:auto;top:26px}}
+
+/* ===== Les LEUKS : entrée spectaculaire ===== */
+.lk-ghost{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font:800 clamp(160px,30vw,460px)/.8 Poppins,sans-serif;letter-spacing:-.07em;color:transparent;-webkit-text-stroke:2px rgba(17,19,20,.07);white-space:nowrap;pointer-events:none;animation:lkGhost linear both;animation-timeline:--lk;animation-range:cover 0% cover 100%}
+html.rx-dark .lk-ghost{-webkit-text-stroke-color:rgba(255,255,255,.06)}
+.lk-kicker{margin:0 0 14px;font-size:13px;color:#5E6263;animation:lkUp linear both;animation-timeline:--lk;animation-range:entry 10% entry 60%}
+.lk-title{margin:0;display:flex;align-items:baseline;gap:.04em;font:700 clamp(64px,9vw,148px)/.9 Poppins,sans-serif;letter-spacing:-.06em;color:#111314;perspective:800px}
+.lk-les{font-weight:500;color:#9A9D9D;margin-right:.18em;animation:lkUp linear both;animation-timeline:--lk;animation-range:entry 15% entry 70%}
+.lk-l{display:inline-block;transform-origin:50% 100%;background:linear-gradient(180deg,#0A86A0,#04171B);-webkit-background-clip:text;background-clip:text;color:transparent;animation:lkLetter linear both;animation-timeline:--lk}
+html.rx-dark .lk-l{background:linear-gradient(180deg,#2BB3CF,#F1F1EF)}
+.lk-dot{color:#FFB900;display:inline-block;animation:lkDot linear both;animation-timeline:--lk;animation-range:entry 70% cover 40%}
+.lk-intro{margin:0;max-width:360px;font-size:15px;line-height:1.6;color:#5E6263;animation:lkUp linear both;animation-timeline:--lk;animation-range:entry 30% cover 35%}
+.tm{transform-style:preserve-3d;animation:tmDeal linear both;animation-timeline:--lk}
+.tm-sweep{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);opacity:0}
+.tm.on .tm-sweep,.tm:hover .tm-sweep{opacity:1;animation:tmSweep 2.4s .3s cubic-bezier(.2,.8,.2,1) infinite}
+.tm.on{box-shadow:0 30px 60px -24px rgba(4,23,27,.55),0 0 0 2px rgba(255,185,0,.0)}
+.tm.on::before{content:"";position:absolute;inset:0;border-radius:24px;z-index:2;pointer-events:none;background:conic-gradient(from var(--a,0deg),transparent 0 70%,#FFB900 80%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:2px;animation:tmRing 3.2s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes tmRing{to{--a:360deg}}
+@keyframes tmSweep{0%{transform:translateX(-120%)}60%,100%{transform:translateX(120%)}}
+@keyframes lkGhost{from{transform:translate(-30%,-50%) scale(.9)}to{transform:translate(-70%,-50%) scale(1.05)}}
+@keyframes lkUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes lkLetter{from{opacity:0;transform:translateY(.6em) rotateX(-95deg) scale(.6);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes lkDot{0%{opacity:0;transform:scale(0)}60%{opacity:1;transform:scale(1.8)}100%{opacity:1;transform:none}}
+@keyframes tmDeal{from{opacity:0;transform:translate3d(var(--dx),80px,-500px) rotateY(var(--ry)) rotateZ(var(--rz)) scale(.7)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tm,.lk-l,.lk-ghost,.lk-les,.lk-kicker,.lk-intro,.lk-dot{animation:none}}
 /* ===== Nous trouver : de la Terre au studio ===== */
 .geo-stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 18%,#fff8,transparent),radial-gradient(1px 1px at 72% 12%,#fff6,transparent),radial-gradient(1.5px 1.5px at 38% 78%,#fff7,transparent),radial-gradient(1px 1px at 88% 64%,#fff5,transparent),radial-gradient(1px 1px at 22% 58%,#fff4,transparent),radial-gradient(1.5px 1.5px at 58% 34%,#fff6,transparent),radial-gradient(1px 1px at 92% 88%,#fff5,transparent),radial-gradient(1px 1px at 6% 90%,#fff4,transparent);animation:tw 6s ease-in-out infinite alternate}
 .geo-globe{position:absolute;left:-300px;top:-300px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#1C6E80 0%,#0B3A47 38%,#04171B 72%);box-shadow:inset -40px -50px 120px rgba(0,0,0,.75),0 0 0 2px rgba(43,179,207,.25),0 0 120px rgba(43,179,207,.35);overflow:hidden;transform:scale(.62)}
@@ -555,20 +580,22 @@ html.rx-dark .rxsw-sky i:nth-child(2n){animation-delay:.8s}
   </div>
 </section>
 
-<!-- ================= L'ÉQUIPE — LES 10 RÉFLEXES ================= -->
-<section id="equipe" class="lt" style="position: relative; background: #EDEDEB; padding: clamp(80px, 9vw, 130px) clamp(18px, 4vw, 40px)">
-  <div style="max-width: 1360px; margin: 0 auto">
-    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 40px">
+<!-- ================= LES LEUKS — L'ÉQUIPE ================= -->
+<section id="equipe" class="lt" style="position: relative; overflow: hidden; background: #EDEDEB; padding: clamp(70px, 8vw, 120px) clamp(18px, 4vw, 40px) clamp(80px, 9vw, 130px); view-timeline: --lk block">
+  <div aria-hidden="true" class="lk-ghost">LEUKS</div>
+  <div style="position: relative; max-width: 1360px; margin: 0 auto">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 44px">
       <div>
-        <p style="margin: 0 0 12px; font-size: 13px; color: #5E6263">L'équipe — {{teamCount}} personnes, un seul réflexe</p>
-        <h2 style="margin: 0; font: 500 clamp(36px, 4.4vw, 68px)/1.02 Poppins, sans-serif; letter-spacing: -0.05em; color: #9A9D9D">Les gens derrière<br><span style="color: #111314">chaque réflexe.</span></h2>
+        <p class="lk-kicker">L'équipe Reflex — {{teamCount}} LEUKS, un seul réflexe</p>
+        <h2 class="lk-title" aria-label="Les LEUKS."><span class="lk-les">Les</span><sc-for list="{{leukLetters}}" as="l" hint-placeholder-count="5"><span class="lk-l" style="{{l.style}}">{{l.c}}</span></sc-for><span class="lk-dot">.</span></h2>
       </div>
-      <p style="margin: 0; max-width: 360px; font-size: 15px; line-height: 1.6; color: #5E6263">De la direction générale à la production, une équipe resserrée qui pense, crée et livre sous le même toit, à Sacré-Cœur 3.</p>
+      <p class="lk-intro">Rapides comme Leuk, malins comme lui. Dix esprits qui pensent, créent et livrent sous le même toit, à Sacré-Cœur 3.</p>
     </div>
     <div class="tm-row" onMouseEnter="{{teamHold}}" onMouseLeave="{{teamRelease}}">
       <sc-for list="{{team}}" as="m" hint-placeholder-count="10">
-        <article class="{{m.cls}}" tabindex="0" aria-label="{{m.aria}}">
+        <article class="{{m.cls}}" tabindex="0" aria-label="{{m.aria}}" style="{{m.style}}">
           <div class="tm-bg" style="{{m.bg}}"></div>
+          <span class="tm-sweep" aria-hidden="true"></span>
           <span class="tm-ini">{{m.ini}}</span>
           <span class="tm-num">{{m.num}}</span>
           <span class="tm-v">{{m.short}}</span>
@@ -749,7 +776,9 @@ class Component extends DCLogic {
     const tmOn = st.tm % TEAM.length;
     const team = TEAM.map(([dept, role, short, name], i) => ({ dept, role, short, name: name || role, num: String(i + 1).padStart(2, '0'),
       ini: (name || dept).split(/[ ·]/).filter((w) => w.length > 2 || w === w.toUpperCase()).slice(0, 2).map((w) => w[0]).join('').toUpperCase(),
-      aria: (name ? name + ', ' : '') + role, cls: 'tm' + (i === tmOn ? ' on' : ''), bg: 'background: ' + TB[i % TB.length] }));
+      aria: (name ? name + ', ' : '') + role, cls: 'tm' + (i === tmOn ? ' on' : ''), bg: 'background: ' + TB[i % TB.length],
+      style: '--dx: ' + ((TEAM.length - 1) / 2 - i) * 112 + 'px; --ry: ' + (i % 2 ? 180 : -180) + 'deg; --rz: ' + ((i - 4.5) * 3).toFixed(1) + 'deg; animation-range: entry ' + (20 + i * 4) + '% cover ' + (38 + i * 2.5) + '%' }));
+    const leukLetters = 'LEUKS'.split('').map((c, i) => ({ c, style: 'animation-range: entry ' + (30 + i * 9) + '% cover ' + (28 + i * 4) + '%' }));
     const GD = [[41, 44], [47, 30], [58, 36], [36, 62], [52, 54], [64, 50], [30, 40], [70, 28], [44, 74], [24, 30], [60, 70], [76, 58]];
     const geoDots = GD.map(([x, y], i) => ({ style: 'left: ' + x + '%; top: ' + y + '%; animation-delay: ' + (i * 0.21).toFixed(2) + 's' }));
     const L = [['Shell', 'd71618991f37dd7c6d03a26788a368ee'], ['Orange Money', '4387a9093b34633c3318f86fc1d9a358'], ['NSIA Banque', '0175940ccb4e640a65846891011dd127'], ['Canal+', '1cc20a14ae0c3d38e92c13ca6c2e51e2'], ['Yamaha', 'c212e8c86e04e1ef3fcc79f792108dda'], ['Nescafé', '26730c3fb455b24cc5bc62a6d42f0527'], ['Ministère de l’Économie, du Plan et de la Coopération', '96bb2bcf6750234265df0a7fa24dda7c'], ['Nestlé Gloria', '597d434accfc1759b254e277d1c751aa'], ['UBA', '4dffa0559223d53cc193eec74deeb217'], ['Agrosine', '7bf3c5c5d5f3da27c87cba8fde738bfc'], ['Sedima', '03ef0f832397f5a13d2dfdeacf1905e6'], ['Seter', '5e5c6e8e29353185eaf62e9a0ed61863'], ['Nouvelle Minoterie Africaine', '4a9c8bb458735447433d26a28e9cd61b'], ['UNFPA', '004350a7e8b57319be133f02e95aff2c'], ['Sénégal Émergent', 'd51724ac6e1b82813d6d3f6337e0cf62'], ['Crax Chips', '77b4970d5a1dcf77b0e2aaeccc56b131']];
@@ -758,7 +787,7 @@ class Component extends DCLogic {
     const sp = [[8, 70, 34, '#F2C21B', 0], [22, 14, 22, '#FFFFFF', .6], [40, 82, 18, '#C9F7FF', 1.2], [62, 20, 28, '#F2C21B', .3], [78, 64, 20, '#FFFFFF', 1.6], [90, 38, 30, '#7BFFB0', .9], [52, 90, 16, '#FFFFFF', 2], [30, 40, 14, '#FFE58A', 1.4]];
     const sparkles = sp.map(([x, y, s, c, d]) => ({ c, style: 'position: absolute; left: ' + x + '%; top: ' + y + '%; width: ' + s + 'px; height: ' + s + 'px; animation: tw 3.2s ' + d + 's ease-in-out infinite' }));
     return {
-      heroCards, wheel, services, cats, talents, team, geoDots, teamCount: TEAM.length,
+      heroCards, wheel, services, cats, talents, team, geoDots, leukLetters, teamCount: TEAM.length,
       teamHold: () => this.setState({ tmHold: true }), teamRelease: () => this.setState({ tmHold: false }),
       toggleTheme: (e) => {
         const root = document.documentElement, b = e.currentTarget.getBoundingClientRect();
