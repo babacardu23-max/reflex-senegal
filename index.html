@@ -95,7 +95,7 @@ html.rx-dark .dm-cover{background:#0B0C0C}
 .dm-hl{left:clamp(18px,4vw,40px);display:flex;align-items:center;gap:10px}
 .dm-hr{right:clamp(18px,4vw,40px);text-align:right}
 .dm-t1{position:absolute;z-index:5;left:clamp(18px,4vw,40px);top:clamp(130px,17vh,170px);color:#FFFFFF;opacity:0}
-.dm-t1 h2{margin:0;font:600 clamp(52px,7vw,118px)/.92 Poppins,sans-serif;letter-spacing:-.055em}
+.dm-t1 h2{text-shadow:0 2px 24px rgba(4,23,27,.55);margin:0;font:600 clamp(52px,7vw,118px)/.92 Poppins,sans-serif;letter-spacing:-.055em}
 .dm-wheel{position:absolute;z-index:5;left:clamp(18px,4vw,40px);bottom:clamp(28px,6vh,60px);color:#FFFFFF;opacity:0}
 .dm-wq{margin:0 0 16px;font:500 clamp(20px,2vw,30px)/1.2 Poppins,sans-serif;letter-spacing:-.02em;opacity:.92}
 .dm-wbox{position:relative;width:min(70vw,720px);height:clamp(170px,22vh,230px);perspective:900px}
@@ -221,6 +221,30 @@ html.rx-dark #equipe{background:#0B0C0C!important}
 @keyframes rlbig{from{opacity:0;transform:scale(.9);letter-spacing:.02em}to{opacity:1;transform:none}}
 @keyframes rlprog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){.rl-card{transition:none}}
+
+/* ===== Mobile : mêmes proportions que sur ordinateur ===== */
+@media (max-width:760px){
+  .hero-stack{zoom:.62;margin-top:10px}
+  .xp-card{width:min(300px,70vw)!important;height:360px!important}
+  .reel{zoom:.72}
+  .rl-nav{zoom:1.2}
+  .rl-stats{gap:28px}
+  .rl-index button{width:28px;height:28px;font-size:10px}
+  .jr-ring{zoom:.56}
+  .dm-vignette{background:linear-gradient(180deg,rgba(4,23,27,.75) 0%,rgba(4,23,27,.35) 38%,transparent 55%,rgba(4,23,27,.85) 100%)}
+  .tm{flex-basis:62vw;height:320px}
+  .tm-ini{font-size:84px}
+  .tm-info h3{font-size:19px!important}
+  .lk-title{font-size:58px}
+  .dm-t1 h2{font-size:48px}
+  .dm-wq{font-size:18px}
+  .dm-wbox{height:150px}
+  .w{font-size:38px!important}
+  .dm-arrow{font-size:38px}
+  .dm-hr{display:none}
+  .geo-t h2{font-size:38px}
+  .rx-logo3d{zoom:.85}
+}
 /* ===== Thème clair / sombre ===== */
 .lg-white{display:none}html.rx-dark .lg-ink{display:none!important}html.rx-dark .lg-white{display:block}
 .rxroot,.rxroot .lt,.rxhead{transition:background-color .6s,color .6s}
@@ -297,7 +321,7 @@ html.rx-dark .rxsw-sky i:nth-child(2n){animation-delay:.8s}
       </div>
     </div>
     <!-- card stack -->
-    <div style="position: relative; height: 600px; perspective: 1400px; transform-origin: 50% 0; animation: fan linear both; animation-timeline: view(); animation-range: exit 0% exit 100%">
+    <div class="hero-stack" style="position: relative; height: 600px; perspective: 1400px; transform-origin: 50% 0; animation: fan linear both; animation-timeline: view(); animation-range: exit 0% exit 100%">
       <sc-for list="{{heroCards}}" as="c" hint-placeholder-count="4">
         <article class="card" style="{{c.style}}">
           <img src="{{c.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(1px) saturate(1.1)">
@@ -387,7 +411,7 @@ html.rx-dark .rxsw-sky i:nth-child(2n){animation-delay:.8s}
   <div style="padding: 0 clamp(18px, 4vw, 40px)">
     <div style="display: flex; gap: 16px; width: max-content; transform-style: preserve-3d; animation: hx linear both; animation-timeline: --hx; animation-range: contain 5% contain 95%">
       <sc-for list="{{services}}" as="s" hint-placeholder-count="5">
-        <a class="ph tilt" href="#contact" style="position: relative; display: block; flex: 0 0 auto; width: min(420px, 78vw); height: 480px; border-radius: 26px; overflow: hidden; color: #FFFFFF; background: #111314">
+        <a class="ph tilt xp-card" href="#contact" style="position: relative; display: block; flex: 0 0 auto; width: min(420px, 78vw); height: 480px; border-radius: 26px; overflow: hidden; color: #FFFFFF; background: #111314">
           <img src="{{s.img}}" alt="{{s.alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
           <div aria-hidden="true" style="position: absolute; inset: 0; background: {{s.tint}}"></div>
           <div style="position: relative; height: 100%; box-sizing: border-box; padding: 18px; display: flex; flex-direction: column">
@@ -566,7 +590,7 @@ html.rx-dark .rxsw-sky i:nth-child(2n){animation-delay:.8s}
       <h2 style="margin: 0; font: 500 clamp(40px, 5vw, 76px)/1.04 Poppins, sans-serif; letter-spacing: -0.045em; color: #6F7373; animation: stl linear both; animation-timeline: --jr; animation-range: contain 0% contain 18%">Le <span style="color: #FFFFFF">Journal.</span></h2>
       <p class="hm" style="margin: 0; font-size: 14px; color: #8A8D8D; text-align: right">Idées, coulisses &amp; décryptages<br>Faites défiler pour tourner les pages</p>
     </div>
-    <div style="position: absolute; left: 50%; top: 56%; width: 0; height: 0; transform-style: preserve-3d">
+    <div class="jr-ring" style="position: absolute; left: 50%; top: 56%; width: 0; height: 0; transform-style: preserve-3d">
       <div style="transform-style: preserve-3d; animation: ring linear both; animation-timeline: --jr; animation-range: contain 8% contain 92%">
         <sc-for list="{{articles}}" as="a" hint-placeholder-count="4">
           <a href="#journal" style="{{a.ringStyle}}">
