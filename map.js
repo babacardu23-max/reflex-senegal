@@ -29,6 +29,7 @@
     var home = document.createElement('div'); home.className = 'rx-home';
     home.innerHTML = '<i></i><i></i><b></b><span>Reflex Sénégal</span>';
     new maplibregl.Marker({ element: home }).setLngLat(REFLEX).addTo(map);
+    var lab = home.querySelector('span'); lab.style.transition = 'opacity .3s';
 
     var g = document.createElement('iframe');
     g.title = 'Reflex Sénégal sur Google Maps'; g.loading = 'lazy'; g.referrerPolicy = 'no-referrer-when-downgrade';
@@ -51,6 +52,7 @@
         world.forEach(function (m) { m.getElement().style.opacity = String(1 - b); });
         sn.forEach(function (m) { m.getElement().style.opacity = String(Math.min(b * 2, 1 - c)); });
         g.style.opacity = String(seg(p, 0.86, 0.95));
+        lab.style.opacity = String(seg(p, 0.45, 0.6));
       }
       requestAnimationFrame(frame);
     }
