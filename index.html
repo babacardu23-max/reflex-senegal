@@ -101,14 +101,14 @@ html.rx-dark .dm-cover{background:#0B0C0C}
 .dm-wbox{position:relative;width:min(70vw,720px);height:clamp(170px,22vh,230px);perspective:900px}
 .dm-arrow{position:absolute;left:0;top:50%;transform:translateY(-50%);font:700 clamp(40px,4.6vw,74px)/1 Poppins,sans-serif;color:#FFFFFF}
 /* lecture */
-.dm.play .dm-cover{animation:dmCover 1.8s cubic-bezier(.75,0,.2,1) .15s both}
-.dm.play .dm-halo{animation:halo 1.4s ease-out both}
-.dm.play .dm-gold{animation:dmGold 2.6s 1.7s cubic-bezier(.5,0,.2,1) both}
-.dm.play .dm-sweep{animation:dmSweep 2.4s 2s cubic-bezier(.4,0,.2,1) both,dmSweep 3s 9s cubic-bezier(.4,0,.2,1) infinite}
-.dm.play .dm-glow{animation:dmGlow 2.6s 2.4s ease-out both,dmPulse 4s 5s ease-in-out infinite alternate}
-.dm.play .dm-hud{animation:dmFade .8s 1.6s ease-out both}
-.dm.play .dm-t1{animation:dmIn 1s 1.8s cubic-bezier(.2,.8,.2,1) both}
-.dm.play .dm-wheel{animation:dmIn 1s 3s cubic-bezier(.2,.8,.2,1) both}
+.dm.play .dm-cover{animation:dmCover 1.05s cubic-bezier(.75,0,.2,1) .05s both}
+.dm.play .dm-halo{animation:halo .9s ease-out both}
+.dm.play .dm-gold{animation:dmGold 1.4s .85s cubic-bezier(.5,0,.2,1) both}
+.dm.play .dm-sweep{animation:dmSweep 1.4s 1.05s cubic-bezier(.4,0,.2,1) both,dmSweep 2.4s 6s cubic-bezier(.4,0,.2,1) infinite}
+.dm.play .dm-glow{animation:dmGlow 1.4s 1.2s ease-out both,dmPulse 3s 2.6s ease-in-out infinite alternate}
+.dm.play .dm-hud{animation:dmFade .5s .8s ease-out both}
+.dm.play .dm-t1{animation:dmIn .7s .85s cubic-bezier(.2,.8,.2,1) both}
+.dm.play .dm-wheel{animation:dmIn .7s 1.35s cubic-bezier(.2,.8,.2,1) both}
 @keyframes dmCover{0%{transform:scale(1);visibility:visible}26%{transform:scale(1.15)}99%{transform:scale(80);visibility:visible}100%{transform:scale(80);visibility:hidden}}
 @keyframes dmGold{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
 @keyframes dmSweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
@@ -723,7 +723,7 @@ class Component extends DCLogic {
     try { if (localStorage.getItem('rx-theme') === 'dark') document.documentElement.classList.add('rx-dark'); } catch (e) {}
     this._s = setInterval(() => { if (!this.state.hold && !document.hidden) this.setState({ cur: this.state.cur + 1 }); }, 4200);
     this._a = setInterval(() => this.setState({ c: (this.state.c + 1) % 4 }), 3600);
-    this._b = setInterval(() => this.setState({ w: this.state.w + 1 }), 1600);
+    this._b = setInterval(() => this.setState({ w: this.state.w + 1 }), 1250);
   }
   componentWillUnmount() { clearInterval(this._a); clearInterval(this._b); clearInterval(this._s); }
   renderVals() {
