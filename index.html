@@ -303,13 +303,13 @@ html.rx-dark .rxsw-sky i:nth-child(2n){animation-delay:.8s}
       </div>
     </div>
     <!-- la scène : les portraits volent depuis la profondeur jusqu'à leur place -->
-    <div class="stage" style="position: absolute; left: 50%; top: 60%; width: 0; height: 0; transform-style: preserve-3d">
+    <div class="stage" style="position: absolute; left: 50%; top: 64%; width: 0; height: 0; transform-style: preserve-3d">
       <sc-for list="{{talents}}" as="t" hint-placeholder-count="12">
         <div style="{{t.flyStyle}}">
-          <article class="tc" style="{{t.cardStyle}}">
-            <div style="position: relative; width: 100%; height: 240px; border-radius: 20px; overflow: hidden; background: {{t.bg}}">
+          <a class="tc" href="{{t.url}}" target="_blank" rel="noopener" aria-label="{{t.name}} sur Instagram" style="{{t.cardStyle}}">
+            <div style="{{t.imgStyle}}">
               <sc-if value="{{t.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{t.img}}" alt="{{t.name}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></sc-if>
-              <sc-if value="{{t.noImg}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; display: grid; place-items: center; font: 600 64px Poppins, sans-serif; letter-spacing: -0.04em; color: rgba(255,255,255,.9)">{{t.ini}}</span></sc-if>
+              <sc-if value="{{t.noImg}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; display: grid; place-items: center; font: 600 54px Poppins, sans-serif; letter-spacing: -0.05em; color: rgba(255,255,255,.92)">{{t.ini}}</span><span aria-hidden="true" style="position: absolute; right: 10px; top: 10px; width: 22px; height: 22px; border-radius: 7px; border: 1.6px solid rgba(255,255,255,.55)"><span style="position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -5.6px 0 0 -5.6px; border-radius: 50%; border: 1.6px solid rgba(255,255,255,.55)"></span></span></sc-if>
               <sc-if value="{{t.live}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 10px; top: 10px; display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: #FFFFFF; color: #111314; font-size: 10px; font-weight: 600"><span style="width: 7px; height: 7px; border-radius: 50%; background: #E5484D"></span>À l'affiche</span></sc-if>
               <div class="ov" style="position: absolute; inset: 0; padding: 14px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; background: linear-gradient(180deg, rgba(4,23,27,.15) 0%, rgba(4,23,27,.94) 55%)">
                 <p style="margin: 0 0 2px; display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 600; letter-spacing: .06em; color: #FFFFFF"><span style="width: 6px; height: 6px; border-radius: 50%; background: #E5484D; animation: blk 1.2s ease-in-out infinite"></span>EN DIRECT</p>
@@ -322,10 +322,10 @@ html.rx-dark .rxsw-sky i:nth-child(2n){animation-delay:.8s}
                 <sc-if value="{{t.noStats}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 11px; color: #BFE9F1">Réseaux à relier</p></sc-if>
               </div>
             </div>
-            <p style="margin: 10px 2px 0; font: 600 15px/1.2 Poppins, sans-serif; letter-spacing: -0.02em; color: #FFFFFF">{{t.name}}</p>
-            <p style="margin: 2px 2px 0; font-size: 11px; color: #8A8D8D">{{t.catLabel}}</p>
-            <p style="margin: 6px 2px 0; font-size: 10.5px; color: #BFE9F1">{{t.reach}}</p>
-          </article>
+            <p style="margin: 10px 2px 0; font: 600 14px/1.2 Poppins, sans-serif; letter-spacing: -0.02em; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.name}}</p>
+            <p style="margin: 2px 2px 0; font-size: 11px; color: #8A8D8D; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.catLabel}}</p>
+            <p style="margin: 4px 2px 0; font-size: 10.5px; color: #BFE9F1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.handle}}</p>
+          </a>
         </div>
       </sc-for>
     </div>
@@ -540,7 +540,7 @@ class Component extends DCLogic {
       { kicker: 'Reflex · Production', chip: 'Événements', i: 300, d: -1, suffix: '+', label: 'projets réalisés', text: 'Campagnes, tournages et activations, de Dakar à l’international.', img: 'c25e67c00ec965decae9c9a51446b0d0', t1: 'b7d33dad6754af3bebc18be92b941c0a', t2: 'c79452f4ebe34c61f9c65e4ac0a300db', tint: 'linear-gradient(180deg, rgba(20,10,4,.55), rgba(60,25,5,.88))' },
       { kicker: 'Reflex · Clients', chip: 'Marques', i: 100, d: -1, suffix: '+', label: 'clients satisfaits', text: 'Banques, télécoms, grande consommation et institutions.', img: '6985eeb620fa071f626721540e7faaa2', t1: 'aa3c824958063c9afbc1d635d83adf96', t2: '69cb75bbf5ff87c1199ba53eba352a51', tint: 'linear-gradient(180deg, rgba(6,111,132,.55), rgba(3,40,48,.9))' },
       { kicker: 'Reflex · Communauté', chip: 'Instagram', i: 17, d: 4, suffix: 'K', label: 'abonnés sur Instagram', text: '38,5K vues au cours des 30 derniers jours.', img: '79afa542c3089cfefd493139dcd40612', t1: '6fe9c2bd3cfc3ad3a87804d7de1d8978', t2: '136b7b5eabff3c262e7269f1a1a0da01', tint: 'linear-gradient(180deg, rgba(10,12,12,.45), rgba(10,12,12,.9))' },
-      { kicker: 'Reflex · Talents', chip: 'Influence', i: 12, d: -1, suffix: '', label: 'créateurs de contenus', text: 'Humour, mode, sport, musique, cuisine et voyage.', img: 'cbfb2b67cdfea444e50f11d48fda55e7', t1: '2c68d0d87985904e271eb747dd78e06f', t2: 'dd112ce9ecce9b42082e779343dff6f1', tint: 'linear-gradient(180deg, rgba(242,194,27,.35), rgba(110,70,0,.88))' }
+      { kicker: 'Reflex · Talents', chip: 'Influence', i: 24, d: -1, suffix: '', label: 'créateurs de contenus', text: 'Humour, lifestyle, mode, sport et création de contenu.', img: 'cbfb2b67cdfea444e50f11d48fda55e7', t1: '2c68d0d87985904e271eb747dd78e06f', t2: 'dd112ce9ecce9b42082e779343dff6f1', tint: 'linear-gradient(180deg, rgba(242,194,27,.35), rgba(110,70,0,.88))' }
     ];
     const pos = [
       'z-index: 4; transform: translate(0, 0) rotate(-2deg); opacity: 1',
@@ -572,44 +572,62 @@ class Component extends DCLogic {
       ['05', 'Communautés', 'Social media management et influence.', '6fe9c2bd3cfc3ad3a87804d7de1d8978', 'Icônes de réseaux sociaux', 'linear-gradient(180deg, rgba(6,111,132,.1), rgba(4,60,72,.92))']
     ];
     const services = sv.map(([num, title, desc, img, alt, tint]) => ({ num, title, desc, img: B(img), alt, tint }));
+    // Talents Reflex — classés par ordre alphabétique. Abonnés Instagram vérifiés le 3 déc. 2026 (en milliers).
     const T = [
-      ['Singom', 'humour', 'Humour & art', '136b7b5eabff3c262e7269f1a1a0da01'], ['Maysha', 'lifestyle', 'Lifestyle · Beauté', ''],
-      ['Cheikh Footstyle', 'sport', 'Sport', 'dd112ce9ecce9b42082e779343dff6f1'], ['Amina Sarr', 'mode', 'Mode & beauté', '2c68d0d87985904e271eb747dd78e06f'],
-      ['Bilou XIV', 'musique', 'Musique', '293bdf538c3c1a2ac6e26cffc73d528b'], ['Douceur d’Eve', 'cuisine', 'Cuisine', '3a9efbbf84b0342cf7b40547ebc53ea9'],
-      ['Ziggy', 'voyage', 'Voyage', 'eeb451f71e7a7b209800f122dd18ead0'], ['Yerim Jamess', 'mode', 'Mode · Danse', '493e08752145e767990d0a426ff23dbc'],
-      ['Biggy', 'humour', 'Humour & art', 'cbfb2b67cdfea444e50f11d48fda55e7'],
-      ['Janine', 'voyage', 'Voyage', ''], ['Aba Naturelle', 'mode', 'Beauté & capillaire', 'ffd5d6f83fff88eef822f7050ca7355a']
+      ['Alain T', 'alain_t', 'createurs', 'Création de contenu', '', { ig: 67.2 }],
+      ['Alassane Bah', 'alassane__bah', 'createurs', 'Création de contenu', '', { ig: 109 }],
+      ['Awa Claudine', 'awa_claudine', 'createurs', 'Création de contenu', '', { ig: 41.9 }],
+      ['Azzizaaa', '__azzizaaa', 'createurs', 'Création de contenu', '', { ig: 32.1 }],
+      ['Bachir KMB', 'bachir_kmb', 'lifestyle', 'Lifestyle · « Fi Moy »', '', { ig: 442 }],
+      ['Biggy', 'biggy_ndaw', 'humour', 'Humour', 'cbfb2b67cdfea444e50f11d48fda55e7', { ig: 269, tt: 1200, yt: 27.5 }],
+      ['Cheikh Footstyle', 'cheiikh_footstyle', 'sport', 'Sport · Football freestyle', 'dd112ce9ecce9b42082e779343dff6f1', { ig: 704, yt: 404 }],
+      ['Dieynaa Diao', 'dieynaa_diao', 'createurs', 'Création de contenu', '', { ig: 190 }],
+      ['Dudu Fait des Vidéos', 'dudufaitdesvideos', 'humour', 'Humour · YouTube', '', { ig: 3500 }],
+      ['Fah Aïdara', 'fah_aidara', 'lifestyle', 'Lifestyle · Actrice', '', { ig: 1100 }],
+      ['Faynara', 'faynara', 'lifestyle', 'Mode & entrepreneuriat', '', { ig: 970 }],
+      ['Jaaw Ketchup', 'jaaw_ketchup', 'humour', 'Humour', '', { ig: 1800 }],
+      ['Latzo Dosé', 'latzodoze', 'humour', 'Humour', '', { ig: 791 }],
+      ['Lena Habib', 'lena_habibm', 'createurs', 'Création de contenu', '', { ig: 125 }],
+      ['Maïmouna Thiam', 'maimouna_thiam', 'createurs', 'Création de contenu', '', { ig: 262 }],
+      ['Maysha', 'maysha_sy', 'lifestyle', 'Lifestyle · Beauté', '', { ig: 288 }],
+      ['Mounnaaa', 'mounnaaa', 'createurs', 'Création de contenu', '', { ig: 65.1 }],
+      ['Pa Assane Gueye Lébou', 'pa_assane_gueyelebou_', 'sport', 'Sport · Actualité', '', { ig: 964 }],
+      ['René Ndiaye', 'rene_ndiaye', 'createurs', 'Création de contenu', '', { ig: 10.2 }],
+      ['Rokya Gueye', 'rokya.gueye_', 'createurs', 'Création de contenu', '', { ig: 180 }],
+      ['Sakiim', 'sakiim_officiel', 'createurs', 'Création de contenu', '', { ig: 348 }],
+      ['Singom', 'singom__', 'humour', 'Humour & art', '136b7b5eabff3c262e7269f1a1a0da01', { ig: 1200, yt: 230 }],
+      ['Thierno Gueye', 'thierno_gueye', 'createurs', 'Création de contenu', '', { ig: 134 }],
+      ['Zeynaa Diao', 'zeynaa_diao', 'createurs', 'Création de contenu', '', { ig: 119 }]
     ];
-    const all = T.map(([name, cat, catLabel, img], i) => ({ name, cat, catLabel, img: img ? B(img) : '', hasImg: !!img, noImg: !img, bg: img ? '#111314' : (i % 2 ? '#066F84' : '#0A86A0') }));
-    const catDefs = [['tous', 'Tous'], ['humour', 'Humour & art'], ['lifestyle', 'Lifestyle'], ['mode', 'Mode & beauté'], ['sport', 'Sport'], ['musique', 'Musique & slam'], ['cuisine', 'Cuisine'], ['voyage', 'Voyage']];
+    const GR = ['linear-gradient(150deg,#0A86A0,#04171B)', 'linear-gradient(150deg,#066F84,#0B0C0C)', 'linear-gradient(150deg,#2BB3CF,#066F84)', 'linear-gradient(150deg,#1A3A44,#04171B)'];
+    const all = T.map(([name, handle, cat, catLabel, img, so], i) => ({ name, handle: '@' + handle, url: 'https://www.instagram.com/' + handle + '/', so, cat, catLabel, img: img ? B(img) : '', hasImg: !!img, noImg: !img, ini: name.replace(/[^A-Za-zÀ-ÿ ]/g, '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase(), bg: img ? '#111314' : GR[i % GR.length] }));
+    const catDefs = [['tous', 'Tous'], ['humour', 'Humour'], ['lifestyle', 'Lifestyle & mode'], ['sport', 'Sport'], ['createurs', 'Création de contenu']];
     const cats = catDefs.map(([k, l]) => ({ label: l, pick: () => this.setState({ cat: k }),
       style: 'cursor: pointer; padding: 10px 16px; border-radius: 999px; border: none; font: 500 13px Inter, sans-serif; transition: background .3s, color .3s; ' + (st.cat === k ? 'background: #111314; color: #FFFFFF' : 'background: #EDEDEB; color: #5E6263') }));
     const filtered = st.cat === 'tous' ? all : all.filter((t) => t.cat === st.cat);
     const SC = [[-820, -380, -2600, 70, -18], [760, -420, -1900, -60, 14], [-980, 260, -1200, 55, 10], [900, 320, -2900, -75, -16], [-260, -520, 500, 40, 22], [340, 560, -800, -45, -12], [-640, 620, -3200, 80, 18], [1100, -60, 300, -35, -20], [-1150, -80, -600, 65, -8], [120, -640, -2200, -50, 12], [580, 120, 650, 30, -24], [-420, 380, -1500, -70, 16]];
     const nT = filtered.length;
-    const cols = Math.min(6, nT), rows = Math.ceil(nT / 6);
+    const PER = nT > 12 ? 8 : 6, cw = nT > 12 ? 146 : 190, ih = nT > 12 ? 150 : 240, sx = cw + 16, sy = ih + (nT > 12 ? 66 : 60);
+    const cols = Math.min(PER, nT), rows = Math.ceil(nT / PER);
     const live = nT ? st.sp % nT : 0;
-    // Chiffres réels relevés le 2 déc. 2026 sur les profils publics (en milliers). En production : API (reflex-social-stats-api.js).
-    const SOC = { 'Singom': { ig: 1000, yt: 230 }, 'Maysha': { ig: 297 }, 'Cheikh Footstyle': { ig: 813, yt: 404 }, 'Amina Sarr': { ig: 175, tt: 958.3 },
-      'Bilou XIV': { ig: 327, tt: 1500, yt: 169 }, 'Douceur d\u2019Eve': { ig: 195, tt: 416.6, yt: 19.7 }, 'Ziggy': { ig: 80, yt: 1.88 },
-      'Yerim Jamess': { ig: 283, tt: 1700, yt: 11 }, 'Biggy': { ig: 308, tt: 1200, yt: 27.5 }, 'Janine': {}, 'Aba Naturelle': { ig: 117, tt: 214.1, yt: 35.8 } };
     const NET = [['ig', 'Instagram', 'linear-gradient(135deg,#F58529,#DD2A7B,#8134AF)'], ['tt', 'TikTok', '#25F4EE'], ['yt', 'YouTube', '#E5302A']];
     const fmtK = (k) => { if (k >= 1000) { const m = Math.round(k / 100) / 10; return [Math.floor(m), Math.round((m % 1) * 10), 'M']; } if (k < 10) { return [Math.floor(k), Math.round((k % 1) * 100), 'K']; } const r = Math.round(k * 10) / 10; return [Math.floor(r), Math.round((r % 1) * 10), 'K']; };
     const txt = (k) => { const f = fmtK(k); return f[0] + (f[1] ? ',' + f[1] : '') + f[2]; };
     const talents = filtered.map((t, i) => {
       const o = all.indexOf(t);
-      const [x, y, z, ry, rz] = SC[o];
-      const col = i % 6, row = Math.floor(i / 6);
-      const rowCount = row === rows - 1 ? nT - row * 6 : cols;
-      const gx = (col - (rowCount - 1) / 2) * 206 - 95, gy = (row - (rows - 1) / 2) * 300 - 150;
+      const [x0, y0, z, ry, rz] = SC[o % SC.length]; const x = x0 * (o >= SC.length ? -0.8 : 1), y = y0 * (o >= SC.length ? -1 : 1);
+      const col = i % PER, row = Math.floor(i / PER);
+      const rowCount = row === rows - 1 ? nT - row * PER : cols;
+      const gx = (col - (rowCount - 1) / 2) * sx - cw / 2, gy = (row - (rows - 1) / 2) * sy - sy / 2;
       const on = i === live;
-      const so = SOC[t.name] || {};
+      const so = t.so || {};
       const stats = NET.filter(([k]) => so[k]).map(([k, label, col]) => { const f = fmtK(so[k]); return { label, i: f[0], d: f[1], hasD: f[1] > 0, u: f[2], dot: 'width: 8px; height: 8px; border-radius: 50%; background: ' + col }; });
       const sum = NET.reduce((a, [k]) => a + (so[k] || 0), 0);
       return { ...t, live: on, stats, noStats: !stats.length, reach: sum ? 'Audience · ' + txt(sum) : 'Audience à relier',
-        flyStyle: 'position: absolute; left: 0; top: 0; --x: ' + x + 'px; --y: ' + y + 'px; --z: ' + z + 'px; --ry: ' + ry + 'deg; --rz: ' + rz + 'deg; --gx: ' + gx + 'px; --gy: ' + gy + 'px; transform: translate3d(' + gx + 'px, ' + gy + 'px, 0); animation: fly cubic-bezier(.16,.8,.25,1) both; animation-timeline: --cast; animation-range: contain ' + (o * 2) + '% contain ' + (52 + o * 2) + '%',
-        cardStyle: 'width: 190px; ' + (on ? 'transform: translateY(-18px) scale(1.14); filter: drop-shadow(0 0 22px rgba(43,179,207,.55)); z-index: 4; position: relative' : 'filter: grayscale(.9) brightness(.62); position: relative'),
-        bigStyle: 'position: absolute; left: 0; right: 0; top: 50%; margin-top: 20px; transform: translateY(-50%); text-align: center; white-space: nowrap; font: 700 clamp(90px, 15vw, 230px)/1 Poppins, sans-serif; letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.14); transition: opacity .7s, transform .9s cubic-bezier(.2,.8,.2,1); ' + (on ? 'opacity: 1' : 'opacity: 0; transform: translateY(-50%) scale(.92)') };
+        imgStyle: 'position: relative; width: 100%; height: ' + ih + 'px; border-radius: 18px; overflow: hidden; background: ' + t.bg,
+        flyStyle: 'position: absolute; left: 0; top: 0; --x: ' + x + 'px; --y: ' + y + 'px; --z: ' + z + 'px; --ry: ' + ry + 'deg; --rz: ' + rz + 'deg; --gx: ' + gx + 'px; --gy: ' + gy + 'px; transform: translate3d(' + gx + 'px, ' + gy + 'px, 0); animation: fly cubic-bezier(.16,.8,.25,1) both; animation-timeline: --cast; animation-range: contain ' + (i * 24 / nT).toFixed(1) + '% contain ' + (40 + i * 24 / nT).toFixed(1) + '%',
+        cardStyle: 'display: block; width: ' + cw + 'px; ' + (on ? 'transform: translateY(-18px) scale(1.14); filter: drop-shadow(0 0 22px rgba(43,179,207,.55)); z-index: 4; position: relative' : 'filter: grayscale(.9) brightness(.62); position: relative'),
+        bigStyle: 'position: absolute; left: 0; right: 0; top: 50%; margin-top: 20px; transform: translateY(-50%); text-align: center; white-space: nowrap; font: 700 ' + (t.name.length > 14 ? 'clamp(60px, 9vw, 140px)' : 'clamp(90px, 15vw, 230px)') + '/1 Poppins, sans-serif; letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.14); transition: opacity .7s, transform .9s cubic-bezier(.2,.8,.2,1); ' + (on ? 'opacity: 1' : 'opacity: 0; transform: translateY(-50%) scale(.92)') };
     });
     const L = [['Shell', 'd71618991f37dd7c6d03a26788a368ee'], ['Orange Money', '4387a9093b34633c3318f86fc1d9a358'], ['NSIA Banque', '0175940ccb4e640a65846891011dd127'], ['Canal+', '1cc20a14ae0c3d38e92c13ca6c2e51e2'], ['Yamaha', 'c212e8c86e04e1ef3fcc79f792108dda'], ['Nescafé', '26730c3fb455b24cc5bc62a6d42f0527'], ['Ministère de l’Économie, du Plan et de la Coopération', '96bb2bcf6750234265df0a7fa24dda7c'], ['Nestlé Gloria', '597d434accfc1759b254e277d1c751aa'], ['UBA', '4dffa0559223d53cc193eec74deeb217'], ['Agrosine', '7bf3c5c5d5f3da27c87cba8fde738bfc'], ['Sedima', '03ef0f832397f5a13d2dfdeacf1905e6'], ['Seter', '5e5c6e8e29353185eaf62e9a0ed61863'], ['Nouvelle Minoterie Africaine', '4a9c8bb458735447433d26a28e9cd61b'], ['UNFPA', '004350a7e8b57319be133f02e95aff2c'], ['Sénégal Émergent', 'd51724ac6e1b82813d6d3f6337e0cf62'], ['Crax Chips', '77b4970d5a1dcf77b0e2aaeccc56b131']];
     const zones = [['Dakar', 'Siège'], ['Afrique de l’Ouest', 'Région'], ['Maghreb', 'International'], ['Afrique centrale', 'International'], ['Europe', 'International'], ['Amérique du Nord', 'International'], ['Moyen-Orient', 'International']].map(([name, tag], i) => ({ name, tag,
