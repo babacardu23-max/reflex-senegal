@@ -82,29 +82,37 @@
 
     var credit = document.getElementById('rxmap-credit');
     if (credit) credit.textContent = 'Carte © OpenFreeMap © OpenMapTiles © contributeurs OpenStreetMap';
-    var hint = document.createElement('div'); hint.className = 'rx-hint'; hint.textContent = 'Carte interactive : glissez pour explorer, Ctrl + molette pour zoomer';
+    var hint = document.createElement('div'); hint.className = 'rx-hint'; hint.textContent = 'Explorez : glissez la carte, Ctrl + molette pour zoomer';
     box.appendChild(hint);
 
-    var last = -1, free = false, t0 = performance.now(), beamOn = -1;
+    // Lecture automatique : démarre quand la carte est à l'écran, dure 9,5 s, puis la carte devient libre
+    var DUR = 9500, start = null, free = false, last = -1, beamOn = -1;
+    var replay = document.getElementById('rxmap-replay');
+    function play() {
+      free = false; last = -1; sec.classList.remove('play', 'done'); void sec.offsetWidth; sec.classList.add('play');
+      start = performance.now();
+    }
+    sec.classList.remove('play');
+    if (replay) replay.onclick = play;
+    new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && start === null) play(); }); }, { threshold: 0.55 }).observe(sec);
     map.on('dragstart', function () { free = true; });
     map.on('zoomstart', function (e) { if (e.originalEvent) free = true; });
-    function frame() {
-      var r = sec.getBoundingClientRect(), span = r.height - window.innerHeight;
-      var p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
-      var end = p > 0.985;
-      if (!end) t0 = performance.now();
-      if (!end) free = false;
+    function frame(now) {
+      var p = start === null ? 0 : Math.min(1, (now - start) / DUR);
+      var end = p >= 1;
       toggle(end);
-      hint.style.opacity = end ? '1' : '0';
-      var orbit = end && !free ? ((performance.now() - t0) / 1000) * 4 : 0;
-      if (!free && (Math.abs(p - last) > 0.0004 || end)) {
+      if (end) sec.classList.add('done');
+      hint.style.opacity = end && !free ? '1' : '0';
+      var orbit = end ? (now - start - DUR) / 1000 * 4 : 0;
+      if (!free && (p !== last || end || start === null)) {
         last = p;
-        var a = ease(seg(p, 0, 0.26)), b = ease(seg(p, 0.26, 0.5)), c = ease(seg(p, 0.5, 0.72)), d = ease(seg(p, 0.72, 0.97));
+        var a = ease(seg(p, 0, 0.27)), b = ease(seg(p, 0.27, 0.53)), c = ease(seg(p, 0.53, 0.76)), d = ease(seg(p, 0.76, 1));
         var zoom = lerp(1.25, 1.7, a) + lerp(0, 4.5, b) + lerp(0, 6.0, c) + lerp(0, 5.2, d);
-        map.jumpTo({ center: [lerp(25, REFLEX[0], a), lerp(12, REFLEX[1], a)], zoom: zoom, bearing: lerp(0, -32, d) - orbit, pitch: lerp(0, 62, d) });
-        var bo = seg(p, 0.9, 0.98) * 0.42; if (Math.abs(bo - beamOn) > 0.005 && map.getLayer('reflex-beam')) { beamOn = bo; map.setPaintProperty('reflex-beam', 'fill-extrusion-opacity', bo); }
+        var spin = start === null ? (now / 1000) * 3 : 0;
+        map.jumpTo({ center: [lerp(25, REFLEX[0], a) - spin % 360, lerp(12, REFLEX[1], a)], zoom: zoom, bearing: lerp(0, -32, d) - orbit, pitch: lerp(0, 62, d) });
         world.forEach(function (m) { m.style.opacity = String(1 - b); });
         sn.forEach(function (m) { m.style.opacity = String(Math.min(b * 2, 1 - c)); });
+        var bo = seg(p, 0.9, 1) * 0.42; if (Math.abs(bo - beamOn) > 0.005 && map.getLayer('reflex-beam')) { beamOn = bo; map.setPaintProperty('reflex-beam', 'fill-extrusion-opacity', bo); }
       }
       // le logo flotte sur le toit : décalage = hauteur du building projetée à l'écran
       var z = map.getZoom(), lat = map.getCenter().lat * Math.PI / 180;

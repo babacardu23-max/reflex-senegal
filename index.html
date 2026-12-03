@@ -74,13 +74,22 @@ input,select,textarea{font:inherit}
 @media (max-width:760px){.tm-row{flex-direction:column;height:auto}.tm{height:74px;flex:none!important}.tm.on,.tm:hover{height:300px}.tm-v{writing-mode:horizontal-tb;transform:none;left:70px;bottom:auto;top:26px}}
 /* ===== Nous trouver : de la Terre au studio ===== */
 .geo-stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 18%,#fff8,transparent),radial-gradient(1px 1px at 72% 12%,#fff6,transparent),radial-gradient(1.5px 1.5px at 38% 78%,#fff7,transparent),radial-gradient(1px 1px at 88% 64%,#fff5,transparent),radial-gradient(1px 1px at 22% 58%,#fff4,transparent),radial-gradient(1.5px 1.5px at 58% 34%,#fff6,transparent),radial-gradient(1px 1px at 92% 88%,#fff5,transparent),radial-gradient(1px 1px at 6% 90%,#fff4,transparent);animation:tw 6s ease-in-out infinite alternate}
-.geo-globe{position:absolute;left:-300px;top:-300px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#1C6E80 0%,#0B3A47 38%,#04171B 72%);box-shadow:inset -40px -50px 120px rgba(0,0,0,.75),0 0 0 2px rgba(43,179,207,.25),0 0 120px rgba(43,179,207,.35);overflow:hidden;animation:geozoom linear both;animation-timeline:--geo;animation-range:contain 0% contain 100%}
+.geo-globe{position:absolute;left:-300px;top:-300px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#1C6E80 0%,#0B3A47 38%,#04171B 72%);box-shadow:inset -40px -50px 120px rgba(0,0,0,.75),0 0 0 2px rgba(43,179,207,.25),0 0 120px rgba(43,179,207,.35);overflow:hidden;transform:scale(.62)}
+.geo.play .geo-globe{animation:geozoom 9.5s cubic-bezier(.65,0,.35,1) both}
 .geo-lat,.geo-lng{position:absolute;border:1px solid rgba(143,201,211,.14);border-radius:50%}
 .geo-globe i{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#FFB900;box-shadow:0 0 12px rgba(255,185,0,.9);animation:blk 1.6s ease-in-out infinite}
 .geo-home{position:absolute;left:41%;top:44%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#FFB900;border:2px solid #04171B;box-shadow:0 0 0 6px rgba(255,185,0,.3),0 0 30px rgba(255,185,0,1)}
 @keyframes geozoom{0%{transform:scale(.62) rotate(-8deg)}55%{transform:scale(1.4) rotate(0)}100%{transform:scale(9) translate(9%,6%)}}
 .geo.is-live .geo-fallback{display:none}
-.geo-t{position:absolute;z-index:5;left:0;right:0;top:11%;text-align:center;padding:0 20px;pointer-events:none;animation:st linear both;animation-timeline:--geo}
+.geo-t{position:absolute;z-index:5;left:0;right:0;top:11%;text-align:center;padding:0 20px;pointer-events:none;opacity:0}
+.geo.play .geo-t{animation-name:geoT;animation-timing-function:cubic-bezier(.2,.8,.2,1);animation-fill-mode:both}
+.geo-card{opacity:0;transform:translateY(30px)}
+.geo.play .geo-card{animation:geoCard .9s 8.6s cubic-bezier(.2,.8,.2,1) both}
+.geo-replay{position:absolute;z-index:6;right:18px;top:92px;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(4,23,27,.7);color:#FFFFFF;font:500 12px Inter,sans-serif;cursor:pointer;opacity:0;transition:opacity .4s,background .3s}
+.geo-replay:hover{background:#FFB900;color:#04171B}
+.geo.done .geo-replay{opacity:1}
+@keyframes geoT{0%{opacity:0;transform:translateY(26px)}16%,78%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-18px)}}
+@keyframes geoCard{to{opacity:1;transform:none}}
 .geo-t p{margin:0 0 10px;font-size:14px;color:#8FC9D3}
 .geo-t h2{margin:0;font:600 clamp(40px,5vw,76px)/1 Poppins,sans-serif;letter-spacing:-.045em;text-shadow:0 4px 30px rgba(0,0,0,.6)}
 .rx-dot{width:10px;height:10px;border-radius:50%;background:#FFB900;box-shadow:0 0 12px rgba(255,185,0,.95);animation:blk 1.6s ease-in-out infinite}
@@ -97,7 +106,7 @@ input,select,textarea{font:inherit}
 .rx-tag{order:-1;padding:7px 12px;border-radius:10px;background:#FFB900;color:#04171B;font:600 13px/1.15 Poppins,sans-serif;white-space:nowrap;text-align:left;box-shadow:0 12px 26px -10px rgba(0,0,0,.6)}
 .rx-tag small{display:block;font:500 10.5px Inter,sans-serif;opacity:.75}
 .rx-logo3d:hover .rx-cube{animation-duration:1.6s}
-.rx-hint{position:absolute;right:18px;top:96px;z-index:6;padding:8px 12px;border-radius:999px;background:rgba(4,23,27,.8);color:#C9DDE1;font:500 12px Inter,sans-serif;opacity:0;transition:opacity .4s;pointer-events:none}
+.rx-hint{position:absolute;right:18px;top:136px;z-index:6;padding:8px 12px;border-radius:999px;background:rgba(4,23,27,.8);color:#C9DDE1;font:500 12px Inter,sans-serif;opacity:0;transition:opacity .4s;pointer-events:none}
 @keyframes rxspin{0%,100%{transform:rotateY(-22deg) rotateX(8deg)}50%{transform:rotateY(22deg) rotateX(8deg)}}
 html.rx-dark #equipe{background:#0B0C0C!important}
 /* ===== Talents : bobine 3D ===== */
@@ -496,8 +505,8 @@ html.rx-dark .rxsw-sky i:nth-child(2n){animation-delay:.8s}
 </section>
 
 <!-- ================= NOUS TROUVER — DE LA TERRE AU STUDIO ================= -->
-<section id="nous-trouver" class="geo" aria-label="Nous trouver : de la Terre jusqu'au studio Reflex" style="position: relative; height: 2800px; background: #02070A; color: #FFFFFF; view-timeline: --geo block">
-  <div class="pin" style="overflow: hidden">
+<section id="nous-trouver" class="geo play" aria-label="Nous trouver : de la Terre jusqu'au studio Reflex" style="position: relative; height: min(100vh, 900px); background: #02070A; color: #FFFFFF; overflow: hidden">
+  <div style="position: absolute; inset: 0; overflow: hidden">
     <!-- étoiles -->
     <div aria-hidden="true" class="geo-stars"></div>
     <!-- carte réelle (montée en ligne) -->
@@ -513,11 +522,11 @@ html.rx-dark .rxsw-sky i:nth-child(2n){animation-delay:.8s}
     </div>
     <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 75% at 50% 52%, transparent 50%, rgba(2,7,10,.9) 100%)"></div>
     <!-- titres -->
-    <div class="geo-t" style="animation-range: contain 0% contain 26%"><p>Nous trouver — 01</p><h2>De Dakar<br>au monde.</h2></div>
-    <div class="geo-t" style="animation-range: contain 26% contain 52%"><p>Nous trouver — 02</p><h2>Le Sénégal.</h2></div>
-    <div class="geo-t" style="animation-range: contain 52% contain 74%"><p>Nous trouver — 03</p><h2>Dakar, Sacré-Cœur 3.</h2></div>
+    <div class="geo-t" style="animation-delay: 0s; animation-duration: 2.6s"><p>Nous trouver — 01</p><h2>De Dakar<br>au monde.</h2></div>
+    <div class="geo-t" style="animation-delay: 2.6s; animation-duration: 2.4s"><p>Nous trouver — 02</p><h2>Le Sénégal.</h2></div>
+    <div class="geo-t" style="animation-delay: 5s; animation-duration: 2.3s"><p>Nous trouver — 03</p><h2>Dakar, Sacré-Cœur 3.</h2></div>
     <!-- fiche -->
-    <div style="position: absolute; z-index: 5; left: clamp(18px, 4vw, 40px); bottom: 8%; width: min(380px, calc(100% - 36px)); padding: 24px; border-radius: 22px; background: rgba(4,23,27,.84); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(255,185,0,.3); animation: stl linear both; animation-timeline: --geo; animation-range: contain 76% contain 97%">
+    <div style="position: absolute; z-index: 5; left: clamp(18px, 4vw, 40px); bottom: 8%; width: min(380px, calc(100% - 36px)); padding: 24px; border-radius: 22px; background: rgba(4,23,27,.84); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(255,185,0,.3)" class="geo-card">
       <p style="margin: 0 0 8px; font-size: 13px; color: #8FC9D3; display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FFB900; animation: blk 1.6s ease-in-out infinite"></span>Nous trouver — 04 · vous êtes arrivés</p>
       <h2 style="margin: 0 0 6px; font: 600 34px/1.05 Poppins, sans-serif; letter-spacing: -0.04em">Reflex Sénégal</h2>
       <p style="margin: 0 0 4px; font-size: 15px; line-height: 1.55; color: #C9DDE1">Sacré-Cœur 3, VDN — Dakar, Sénégal</p>
@@ -527,6 +536,7 @@ html.rx-dark .rxsw-sky i:nth-child(2n){animation-delay:.8s}
         <a class="b3d" href="tel:+221338232196" style="padding: 12px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.4); color: #FFFFFF; font: 500 14px Poppins, sans-serif"><span class="rl"><span>33 823 21 96</span><span aria-hidden="true">33 823 21 96</span></span></a>
       </div>
     </div>
+    <button id="rxmap-replay" class="geo-replay" type="button" aria-label="Rejouer l'animation de la carte">↺ Rejouer</button>
     <p id="rxmap-credit" style="position: absolute; z-index: 5; right: 18px; bottom: 12px; margin: 0; font-size: 10px; color: rgba(255,255,255,.45)"></p>
   </div>
 </section>
