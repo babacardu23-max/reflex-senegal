@@ -74,6 +74,49 @@ input,select,textarea{font:inherit}
 @media (max-width:760px){.tm-row{flex-direction:column;height:auto}.tm{height:74px;flex:none!important}.tm.on,.tm:hover{height:300px}.tm-v{writing-mode:horizontal-tb;transform:none;left:70px;bottom:auto;top:26px}}
 
 
+
+/* ===== De Dakar au monde : le monument teinté (lecture automatique) ===== */
+.dm-halo{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;border:1.5px solid rgba(6,111,132,.35);box-shadow:0 0 60px rgba(6,111,132,.25);opacity:0}
+.dm-r{position:absolute;left:-60%;top:-60%;width:220%;height:220%;-webkit-mask-size:6% auto;mask-size:6% auto;transform:rotate(-300deg)}
+.dm-in{position:absolute;left:27.2727%;top:27.2727%;width:45.4545%;height:45.4545%;overflow:hidden;background:#04171B;transform:rotate(300deg) scale(1.35)}
+.dm-photo{position:absolute;inset:0}
+.dm-duo{position:absolute;inset:-4%;background:#04171B;transform:scale(1.28)}
+.dm-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.dm-teal{filter:url(#rxTeal) contrast(1.15)}
+.dm-gold{filter:url(#rxDuo) contrast(1.1);-webkit-mask-image:linear-gradient(110deg,#000 40%,transparent 60%);mask-image:linear-gradient(110deg,#000 40%,transparent 60%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-position:100% 0;mask-position:100% 0}
+.dm-sweep{position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 30%,rgba(255,185,0,.0) 40%,rgba(255,226,140,.55) 50%,rgba(255,185,0,0) 60%,transparent 70%);mix-blend-mode:screen;transform:translateX(-80%)}
+.dm-glow{position:absolute;left:52%;top:30%;width:44vmin;height:44vmin;margin:-22vmin 0 0 -22vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,210,90,.55),rgba(255,185,0,.15) 45%,transparent 70%);mix-blend-mode:screen;opacity:0}
+.dm-dust i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#FFD25A;box-shadow:0 0 10px #FFB900;opacity:0;animation:dmDust 7s linear infinite}
+.dm-vignette{position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 50% 45%,transparent 40%,rgba(4,23,27,.75) 100%),linear-gradient(180deg,rgba(4,23,27,.35),transparent 25%,transparent 60%,rgba(4,23,27,.85))}
+.dm-hud{position:absolute;top:92px;margin:0;color:#FFFFFF;font-size:12px;letter-spacing:.04em;opacity:0}
+.dm-hl{left:clamp(18px,4vw,40px);display:flex;align-items:center;gap:10px}
+.dm-hr{right:clamp(18px,4vw,40px);text-align:right}
+.dm-t1{position:absolute;left:clamp(18px,4vw,40px);bottom:36%;color:#FFFFFF;opacity:0}
+.dm-t1 h2,.dm-t2 h2{margin:0;font:600 clamp(64px,10vw,170px)/.9 Poppins,sans-serif;letter-spacing:-.055em}
+.dm-t2{position:absolute;right:clamp(18px,4vw,40px);bottom:8%;text-align:right;color:#FFFFFF;opacity:0}
+.dm-t2 h2{color:#FFB900}
+.dm-t2 p{margin:18px 0 0 auto;max-width:460px;font-size:16px;line-height:1.6;opacity:.9}
+/* lecture : une seule fois à l'arrivée à l'écran */
+.dm.play .dm-halo{animation:halo 1.6s ease-out both}
+.dm.play .dm-r{animation:rspinR 2s cubic-bezier(.65,0,.3,1) .1s both}
+.dm.play .dm-in{animation:rcounter 2s cubic-bezier(.65,0,.3,1) .1s both}
+.dm.play .dm-duo{animation:dmZoom 9s cubic-bezier(.2,.7,.2,1) .2s both,dmDrift 14s 9.2s ease-in-out infinite alternate}
+.dm.play .dm-gold{animation:dmGold 2.8s 2.1s cubic-bezier(.5,0,.2,1) both}
+.dm.play .dm-sweep{animation:dmSweep 2.6s 2.2s cubic-bezier(.4,0,.2,1) both,dmSweep 3s 9s cubic-bezier(.4,0,.2,1) infinite}
+.dm.play .dm-glow{animation:dmGlow 3s 2.6s ease-out both,dmPulse 4s 5.6s ease-in-out infinite alternate}
+.dm.play .dm-hud{animation:dmFade .8s 1.9s ease-out both}
+.dm.play .dm-t1{animation:dmIn 1.1s 2s cubic-bezier(.2,.8,.2,1) both}
+.dm.play .dm-t2{animation:dmIn 1.1s 3.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes dmZoom{from{transform:scale(1.28)}to{transform:scale(1.04)}}
+@keyframes dmDrift{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.1) translate(-1.5%,1%)}}
+@keyframes dmGold{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes dmSweep{from{transform:translateX(-80%)}to{transform:translateX(80%)}}
+@keyframes dmGlow{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+@keyframes dmPulse{from{opacity:.75;transform:scale(.94)}to{opacity:1;transform:scale(1.06)}}
+@keyframes dmFade{from{opacity:0}to{opacity:.9}}
+@keyframes dmIn{from{opacity:0;transform:translateY(50px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes dmDust{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(-70vh) translateX(30px)}}
+@media (prefers-reduced-motion:reduce){.dm .dm-r,.dm .dm-in{animation:none!important;transform:none;-webkit-mask-size:4200% auto;mask-size:4200% auto}.dm .dm-t1,.dm .dm-t2,.dm .dm-hud{opacity:1}}
 /* ===== Lever du jour aux Mamelles (dans le R) ===== */
 .mm{animation:mmCam linear both;animation-timeline:--zoom;animation-range:contain 0% contain 100%}
 .mm-dawn{animation:mmDawn linear both;animation-timeline:--zoom;animation-range:contain 28% contain 78%}
@@ -290,71 +333,31 @@ html.rx-dark .rxsw-sky i:nth-child(2n){animation-delay:.8s}
   </div>
 </section>
 
-<!-- ================= IMMERSIF 1 — LE R S'OUVRE SUR LE LEVER DU JOUR AUX MAMELLES ================= -->
-<section aria-label="De Dakar au monde" style="position: relative; height: 1700px; background: #EDEDEB; view-timeline: --zoom block">
-  <div class="pin">
-    <p style="position: absolute; left: 0; right: 0; top: 15%; margin: 0; text-align: center; font-size: 14px; color: #8A8D8D; animation: st linear both; animation-timeline: --zoom; animation-range: contain 0% contain 26%">Faites défiler — ouvrez Dakar</p>
-    <div aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%; border: 1.5px solid rgba(6,111,132,.35); box-shadow: 0 0 60px rgba(6,111,132,.25); animation: halo ease-out both; animation-timeline: --zoom; animation-range: contain 0% contain 30%"></div>
-    <div class="rmask" style="position: absolute; left: -60%; top: -60%; width: 220%; height: 220%; animation: rspinR cubic-bezier(.65,0,.3,1) both; animation-timeline: --zoom; animation-range: contain 2% contain 42%">
-      <div style="position: absolute; left: 27.2727%; top: 27.2727%; width: 45.4545%; height: 45.4545%; overflow: hidden; background: #0B0C0C; animation: rcounter cubic-bezier(.65,0,.3,1) both; animation-timeline: --zoom; animation-range: contain 2% contain 42%">
-        <svg class="mm" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Lever de soleil sur les Mamelles, Dakar" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
-          <defs>
-            <linearGradient id="mmNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02070A"/><stop offset=".55" stop-color="#062A33"/><stop offset="1" stop-color="#0A4552"/></linearGradient>
-            <linearGradient id="mmDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#066F84"/><stop offset=".45" stop-color="#2BB3CF"/><stop offset=".72" stop-color="#F7C948"/><stop offset=".86" stop-color="#F29A38"/><stop offset="1" stop-color="#E8763A"/></linearGradient>
-            <radialGradient id="mmSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF6D6"/><stop offset=".45" stop-color="#FFD25A"/><stop offset="1" stop-color="#FFB900"/></radialGradient>
-            <radialGradient id="mmGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD25A" stop-opacity=".85"/><stop offset=".4" stop-color="#FFB900" stop-opacity=".35"/><stop offset="1" stop-color="#FFB900" stop-opacity="0"/></radialGradient>
-            <linearGradient id="mmSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A6E80"/><stop offset="1" stop-color="#03141A"/></linearGradient>
-            <linearGradient id="mmBeam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFE7A3" stop-opacity=".75"/><stop offset="1" stop-color="#FFE7A3" stop-opacity="0"/></linearGradient>
-            <linearGradient id="mmRay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1C2" stop-opacity=".5"/><stop offset="1" stop-color="#FFF1C2" stop-opacity="0"/></linearGradient>
-          </defs>
-          <rect width="1600" height="1000" fill="url(#mmNight)"/>
-          <rect class="mm-dawn" width="1600" height="1000" fill="url(#mmDawn)"/>
-          <g class="mm-stars" fill="#FFFFFF"><circle cx="160" cy="120" r="2"/><circle cx="420" cy="70" r="1.5"/><circle cx="610" cy="190" r="2"/><circle cx="880" cy="90" r="1.6"/><circle cx="1110" cy="160" r="2.2"/><circle cx="1330" cy="80" r="1.5"/><circle cx="1490" cy="210" r="2"/><circle cx="300" cy="260" r="1.4"/><circle cx="1220" cy="300" r="1.6"/><circle cx="760" cy="320" r="1.3"/></g>
-          <g class="mm-rays" style="transform-origin: 800px 640px"><g class="mm-spin" style="transform-origin: 800px 640px">
-            <path d="M800 640 L760 -400 L840 -400 Z" fill="url(#mmRay)"/><path d="M800 640 L380 -300 L470 -330 Z" fill="url(#mmRay)"/><path d="M800 640 L1130 -330 L1220 -300 Z" fill="url(#mmRay)"/><path d="M800 640 L40 0 L110 -60 Z" fill="url(#mmRay)"/><path d="M800 640 L1490 -60 L1560 0 Z" fill="url(#mmRay)"/><path d="M800 640 L-100 330 L-60 250 Z" fill="url(#mmRay)"/><path d="M800 640 L1660 250 L1700 330 Z" fill="url(#mmRay)"/>
-          </g></g>
-          <g class="mm-sun"><circle cx="800" cy="640" r="330" fill="url(#mmGlow)"/><circle cx="800" cy="640" r="118" fill="url(#mmSun)"/></g>
-          <!-- les deux collines des Mamelles -->
-          <path class="mm-far" d="M0 720 C120 690 220 640 330 600 C430 562 520 560 610 610 C680 650 720 676 790 668 C880 656 930 560 1040 520 C1150 480 1240 520 1320 590 C1400 660 1500 690 1600 700 L1600 1000 L0 1000 Z" fill="#0B3A45"/>
-          <!-- le phare des Mamelles -->
-          <g class="mm-far">
-            <g class="mm-beam" style="transform-origin: 1052px 438px"><path d="M1052 438 L1600 360 L1600 520 Z" fill="url(#mmBeam)"/><path d="M1052 438 L500 360 L500 520 Z" fill="url(#mmBeam)" transform="rotate(180 1052 438) scale(1 -1) translate(0 -876)"/></g>
-            <rect x="1036" y="448" width="32" height="76" rx="4" fill="#E9EEEE"/><rect x="1032" y="430" width="40" height="22" rx="4" fill="#04171B"/><rect x="1040" y="434" width="24" height="14" rx="3" fill="#FFE7A3"/><path d="M1030 430 L1052 412 L1074 430 Z" fill="#04171B"/>
-          </g>
-          <!-- mer -->
-          <rect class="mm-sea" x="0" y="760" width="1600" height="240" fill="url(#mmSea)"/>
-          <g class="mm-shine" stroke="#FFD25A" stroke-linecap="round">
-            <path d="M700 790 H900" stroke-width="5"/><path d="M660 815 H940" stroke-width="4" opacity=".8"/><path d="M720 842 H880" stroke-width="4" opacity=".7"/><path d="M620 872 H980" stroke-width="3" opacity=".55"/><path d="M690 905 H910" stroke-width="3" opacity=".45"/><path d="M590 945 H1010" stroke-width="2.5" opacity=".35"/>
-          </g>
-          <!-- falaises de premier plan -->
-          <path class="mm-near" d="M0 820 C160 790 260 770 360 800 C430 820 470 860 560 880 L560 1000 L0 1000 Z M1600 800 C1460 780 1350 800 1260 840 C1200 868 1150 900 1080 920 L1080 1000 L1600 1000 Z" fill="#04171B"/>
-          <!-- oiseaux -->
-          <g class="mm-birds" fill="none" stroke="#04171B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M0 0 q12 -10 24 0 q12 -10 24 0"/><path d="M60 26 q9 -8 18 0 q9 -8 18 0"/><path d="M-40 40 q8 -7 16 0 q8 -7 16 0"/>
-          </g>
-        </svg>
-        <div role="img" aria-label="Le Monument de la Renaissance africaine, Dakar" style="position: absolute; inset: 0">
-          <img src="https://images.unsplash.com/photo-1721013244188-5c4f4593ee72?w=2200&amp;q=80&amp;auto=format&amp;fit=crop" alt="" decoding="async" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; animation: vidA linear both; animation-timeline: --zoom; animation-range: contain 0% contain 100%">
-          <img src="https://images.unsplash.com/photo-1637166514815-8b923a08f8e8?w=2200&amp;q=80&amp;auto=format&amp;fit=crop" alt="" decoding="async" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; animation: vidB linear both; animation-timeline: --zoom; animation-range: contain 0% contain 100%">
+<!-- ================= IMMERSIF 1 — LE R S'OUVRE SUR LE MONUMENT DE LA RENAISSANCE (lecture automatique) ================= -->
+<section id="dakar-monde" class="dm" aria-label="De Dakar au monde" style="position: relative; height: min(100vh, 900px); background: #EDEDEB; overflow: hidden">
+  <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+    <filter id="rxTeal" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.016 0.024 0.169 0.75"/><feFuncG type="table" tableValues="0.09 0.435 0.702 0.95"/><feFuncB type="table" tableValues="0.106 0.518 0.812 0.97"/></feComponentTransfer></filter>
+    <filter id="rxDuo" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.016 0.024 0.169 1 1"/><feFuncG type="table" tableValues="0.09 0.435 0.702 0.725 0.88"/><feFuncB type="table" tableValues="0.106 0.518 0.812 0 0.45"/></feComponentTransfer></filter>
+  </svg>
+  <div aria-hidden="true" class="dm-halo"></div>
+  <div class="rmask dm-r">
+    <div class="dm-in">
+      <div class="dm-photo">
+        <div class="dm-duo" role="img" aria-label="Le Monument de la Renaissance africaine, Dakar">
+          <img src="https://images.unsplash.com/photo-1721013244188-5c4f4593ee72?w=2400&amp;q=82&amp;auto=format&amp;fit=crop" alt="" decoding="async" class="dm-img dm-teal">
+          <img src="https://images.unsplash.com/photo-1721013244188-5c4f4593ee72?w=2400&amp;q=82&amp;auto=format&amp;fit=crop" alt="" decoding="async" class="dm-img dm-gold">
+          <span class="dm-sweep"></span>
         </div>
-        <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,.7) 100%)"></div>
+        <span class="dm-glow" aria-hidden="true"></span>
+        <span class="dm-dust" aria-hidden="true"><i style="left: 12%; animation-delay: 0s"></i><i style="left: 26%; animation-delay: -2.4s"></i><i style="left: 41%; animation-delay: -4.1s"></i><i style="left: 57%; animation-delay: -1.2s"></i><i style="left: 68%; animation-delay: -5.3s"></i><i style="left: 79%; animation-delay: -3.3s"></i><i style="left: 88%; animation-delay: -0.6s"></i><i style="left: 34%; animation-delay: -6.2s"></i></span>
+        <span class="dm-vignette" aria-hidden="true"></span>
       </div>
     </div>
-    <!-- HUD drone -->
-    <div style="position: absolute; left: clamp(18px, 4vw, 40px); top: 92px; color: #FFFFFF; font-size: 12px; letter-spacing: .04em; display: flex; align-items: center; gap: 10px; animation: stl linear both; animation-timeline: --zoom; animation-range: contain 34% contain 46%"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FFB900; animation: blk 1.2s ease-in-out infinite"></span>Monument de la Renaissance africaine</div>
-    <p style="position: absolute; right: clamp(18px, 4vw, 40px); top: 92px; margin: 0; color: #FFFFFF; font-size: 12px; text-align: right; opacity: .85; animation: st linear both; animation-timeline: --zoom; animation-range: contain 34% contain 70%">Collines des Mamelles · Ouakam<br>14.7222° N · 17.4947° O</p>
-    <p style="position: absolute; right: clamp(18px, 4vw, 40px); top: 92px; margin: 0; color: #FFFFFF; font-size: 12px; text-align: right; opacity: .85; animation: stl linear both; animation-timeline: --zoom; animation-range: contain 66% contain 80%">Au coucher du soleil<br>Dakar, vue sur la ville</p>
-    <!-- titres -->
-    <div style="position: absolute; left: clamp(18px, 4vw, 40px); bottom: 12%; color: #FFFFFF; animation: st linear both; animation-timeline: --zoom; animation-range: contain 40% contain 70%">
-      <p style="margin: 0 0 12px; font-size: 14px; opacity: .8">Notre point de départ</p>
-      <h2 style="margin: 0; font: 600 clamp(72px, 11vw, 180px)/.9 Poppins, sans-serif; letter-spacing: -0.055em">De Dakar</h2>
-    </div>
-    <div style="position: absolute; left: 0; right: 0; bottom: 10%; text-align: center; color: #FFFFFF; padding: 0 20px; animation: stl linear both; animation-timeline: --zoom; animation-range: contain 68% contain 94%">
-      <h2 style="margin: 0; font: 600 clamp(72px, 11vw, 180px)/.9 Poppins, sans-serif; letter-spacing: -0.055em">au monde.</h2>
-      <p style="margin: 22px auto 0; max-width: 560px; font-size: 17px; line-height: 1.6; opacity: .9">Afrique de l'Ouest, Maghreb, Afrique centrale, Europe, Amérique du Nord, Moyen-Orient.</p>
-    </div>
-    <p style="position: absolute; right: 16px; bottom: 10px; margin: 0; font-size: 10px; color: rgba(255,255,255,.55); animation: stl linear both; animation-timeline: --zoom; animation-range: contain 40% contain 60%">Photos : Omoniyi David · Bamby Diagne — Unsplash</p>
-      </div>
+  </div>
+  <div class="dm-hud dm-hl"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FFB900; animation: blk 1.2s ease-in-out infinite"></span>Monument de la Renaissance africaine</div>
+  <p class="dm-hud dm-hr">Collines des Mamelles · Ouakam<br>14.7222° N · 17.4947° O</p>
+  <div class="dm-t1"><p style="margin: 0 0 12px; font-size: 14px; opacity: .85">Notre point de départ</p><h2>De Dakar</h2></div>
+  <div class="dm-t2"><h2>au monde.</h2><p>Afrique de l'Ouest, Maghreb, Afrique centrale, Europe, Amérique du Nord, Moyen-Orient.</p></div>
 </section>
 
 <!-- ================= WORD WHEEL ================= -->
@@ -728,6 +731,7 @@ html.rx-dark .rxsw-sky i:nth-child(2n){animation-delay:.8s}
 class Component extends DCLogic {
   constructor(p) { super(p); this.state = { c: 0, w: 0, cat: 'tous', sp: 0, cur: 0, hold: false, tm: 0, tmHold: false }; }
   componentDidMount() {
+    try { const dm = document.getElementById('dakar-monde'); if (dm) { this._dm = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { dm.classList.add('play'); this._dm.disconnect(); } }); }, { threshold: 0.45 }); this._dm.observe(dm); } } catch (e) {}
     try { if (localStorage.getItem('rx-theme') === 'dark') document.documentElement.classList.add('rx-dark'); } catch (e) {}
     this._t = setInterval(() => { if (!this.state.tmHold && !document.hidden) this.setState({ tm: this.state.tm + 1 }); }, 3200);
     this._s = setInterval(() => { if (!this.state.hold && !document.hidden) this.setState({ cur: this.state.cur + 1 }); }, 4200);
