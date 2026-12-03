@@ -86,7 +86,7 @@
     box.appendChild(hint);
 
     // Lecture automatique : démarre quand la carte est à l'écran, dure 9,5 s, puis la carte devient libre
-    var DUR = 9500, start = null, free = false, last = -1, beamOn = -1;
+    var DUR = 6000, start = null, free = false, last = -1, beamOn = -1;
     var replay = document.getElementById('rxmap-replay');
     function play() {
       free = false; last = -1; sec.classList.remove('play', 'done'); void sec.offsetWidth; sec.classList.add('play');
