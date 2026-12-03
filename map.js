@@ -11,8 +11,8 @@
   var seg = function (p, a, b) { return Math.min(1, Math.max(0, (p - a) / (b - a))); };
   var Z = ['interpolate', ['linear'], ['zoom']];
   var NAME = ['coalesce', ['get', 'name:fr'], ['get', 'name']];
-  var TXT = Z.concat([10.5, '#FFFFFF', 12.5, '#2E3436']);
-  var HALO = Z.concat([10.5, 'rgba(0,0,0,0.75)', 12.5, '#FFFFFF']);
+  var TXT = Z.concat([10.2, '#FFFFFF', 11.4, '#2E3436']);
+  var HALO = Z.concat([10.2, 'rgba(0,0,0,0.75)', 11.4, '#FFFFFF']);
 
   // Emprise du building Reflex (~20 m × 16 m) autour du point exact
   function footprint() {
@@ -37,7 +37,7 @@
         { id: 'water', type: 'fill', source: 'omt', 'source-layer': 'water', minzoom: 9, paint: { 'fill-color': '#9FCBD8' } },
         { id: 'park', type: 'fill', source: 'omt', 'source-layer': 'park', minzoom: 11, paint: { 'fill-color': '#D3E6CC' } },
         { id: 'landuse', type: 'fill', source: 'omt', 'source-layer': 'landuse', minzoom: 11, paint: { 'fill-color': '#E2E3DF', 'fill-opacity': 0.6 } },
-        { id: 'sat', type: 'raster', source: 's2', paint: { 'raster-opacity': Z.concat([10.8, 1, 12.6, 0]), 'raster-contrast': 0.08 } },
+        { id: 'sat', type: 'raster', source: 's2', paint: { 'raster-opacity': Z.concat([10.2, 1, 11.4, 0]), 'raster-contrast': 0.08, 'raster-fade-duration': 0 } },
         { id: 'road-case', type: 'line', source: 'omt', 'source-layer': 'transportation', minzoom: 11, filter: roads,
           layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#C9CDCC', 'line-width': Z.concat([11, 1, 14, 4, 18, 22]) } },
         { id: 'road', type: 'line', source: 'omt', 'source-layer': 'transportation', minzoom: 11, filter: roads,
