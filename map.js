@@ -70,9 +70,10 @@
     toggle(false);
 
     var dot = function (name, lnglat) {
-      var el = document.createElement('div'); el.className = 'rx-dot'; el.title = name;
-      el.style.animationDelay = (Math.random() * 1.6).toFixed(2) + 's';
-      return new maplibregl.Marker({ element: el }).setLngLat(lnglat).addTo(map);
+      var el = document.createElement('div'), d = document.createElement('div'); d.className = 'rx-dot'; el.title = name; el.appendChild(d);
+      d.style.animationDelay = (Math.random() * 1.6).toFixed(2) + 's';
+      new maplibregl.Marker({ element: el }).setLngLat(lnglat).addTo(map);
+      return d;
     };
     var world = WORLD.map(function (c) { return dot(c[0], [c[1], c[2]]); });
     var sn = SENEGAL.map(function (c) { return dot(c[0], [c[1], c[2]]); });
@@ -82,10 +83,11 @@
     var pin = document.createElement('button'); pin.className = 'rx-home'; pin.type = 'button'; pin.setAttribute('aria-label', 'Ouvrir la localisation exacte de Reflex Sénégal');
     pin.innerHTML = '<i></i><i></i><b></b>'; pin.onclick = open;
     new maplibregl.Marker({ element: pin }).setLngLat(REFLEX).addTo(map);
-    var logo = document.createElement('button'); logo.className = 'rx-logo3d'; logo.type = 'button'; logo.setAttribute('aria-label', 'Reflex Sénégal : voir sur Google Maps');
+    var logoWrap = document.createElement('div');
+    var logo = document.createElement('button'); logo.className = 'rx-logo3d'; logoWrap.appendChild(logo); logo.type = 'button'; logo.setAttribute('aria-label', 'Reflex Sénégal : voir sur Google Maps');
     logo.innerHTML = '<span class="rx-cube"><img src="/assets/symbol-white.svg" alt=""></span><span class="rx-tag">Reflex Sénégal<small>Sacré-Cœur 3 · VDN</small></span>';
     logo.onclick = open;
-    var logoMk = new maplibregl.Marker({ element: logo, anchor: 'bottom' }).setLngLat(REFLEX).addTo(map);
+    var logoMk = new maplibregl.Marker({ element: logoWrap, anchor: 'bottom' }).setLngLat(REFLEX).addTo(map);
     map.on('click', 'reflex-tower', open);
 
     var credit = document.getElementById('rxmap-credit');
@@ -108,8 +110,8 @@
         var a = ease(seg(p, 0, 0.26)), b = ease(seg(p, 0.26, 0.5)), c = ease(seg(p, 0.5, 0.72)), d = ease(seg(p, 0.72, 0.97));
         var zoom = lerp(1.25, 1.7, a) + lerp(0, 4.5, b) + lerp(0, 6.0, c) + lerp(0, 5.2, d);
         map.jumpTo({ center: [lerp(25, REFLEX[0], a), lerp(12, REFLEX[1], a)], zoom: zoom, bearing: lerp(0, -32, d), pitch: lerp(0, 62, d) });
-        world.forEach(function (m) { m.getElement().style.opacity = String(1 - b); });
-        sn.forEach(function (m) { m.getElement().style.opacity = String(Math.min(b * 2, 1 - c)); });
+        world.forEach(function (m) { m.style.opacity = String(1 - b); });
+        sn.forEach(function (m) { m.style.opacity = String(Math.min(b * 2, 1 - c)); });
       }
       // le logo flotte sur le toit : décalage = hauteur du building projetée à l'écran
       var z = map.getZoom(), lat = map.getCenter().lat * Math.PI / 180;
